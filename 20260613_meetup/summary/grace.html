@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace · 分享 | 2026-06-13 珀斯华人 IT Meetup</title>
+<style>
+:root{
+  --accent:#ff9f1c; --accent-2:#ff6b35;
+  --bg:#0b0e14; --bg-2:#0f131c; --surface:#151a24; --surface-2:#1b212d;
+  --border:#252c3a; --text:#e8ecf3; --muted:#9aa6b8; --faint:#6b7689;
+  --radius:16px;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 760px at 82% -12%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%), var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 120px}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%, transparent);border-bottom:1px solid var(--border)}
+.topbar__inner{max-width:940px;margin:0 auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar__brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text)}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s}
+.topbar a:hover{color:var(--accent)}
+.hero{padding:84px 0 52px;border-bottom:1px solid var(--border)}
+.hero__eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero__eyebrow::before{content:"";width:30px;height:2px;background:var(--accent)}
+.hero__title{font-size:clamp(34px,6.2vw,62px);line-height:1.06;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.hero__sub{font-size:clamp(16px,2.3vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+.section{padding:58px 0 0}
+.section__label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.section__title{font-size:clamp(23px,3.4vw,32px);font-weight:780;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.section__title::before{content:"";width:9px;height:26px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));flex-shrink:0}
+.section__intro{color:var(--muted);margin:0 0 26px;max-width:740px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.card__title{font-size:18px;font-weight:720;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;color:#fff}
+.card__title .idx{font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--text)}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+.card li b{color:#fff;font-weight:650}
+.slidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.slide{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;min-height:150px;display:flex;flex-direction:column}
+.slide__num{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide__title{font-weight:720;font-size:16px;margin:12px 0 9px;color:var(--accent);line-height:1.35}
+.slide__body{font-size:13.5px;color:var(--muted);line-height:1.62}
+.slide__body b{color:var(--text)}
+.quote{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%, var(--surface));border-radius:0 12px 12px 0;padding:20px 24px;margin:16px 0;font-size:17.5px;line-height:1.72;color:#f3f5f9}
+.quote cite{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 13%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%, transparent)}
+.takeaways{display:grid;gap:12px;counter-reset:t}
+.takeaway{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px;align-items:flex-start}
+.takeaway::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:700;flex-shrink:0;padding-top:2px}
+.todo{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.todo:last-child{border-bottom:none}
+.todo__box{width:17px;height:17px;border:1.5px solid var(--accent);border-radius:5px;flex-shrink:0;margin-top:5px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.speaker{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+.speaker::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sp,var(--accent)),transparent)}
+.speaker:hover{transform:translateY(-5px);border-color:var(--sp,var(--accent));box-shadow:0 18px 40px -22px var(--sp,var(--accent))}
+.speaker__name{font-size:22px;font-weight:800;margin:6px 0 4px}
+.speaker__role{font-family:var(--mono);font-size:12px;color:var(--sp,var(--accent));margin-bottom:14px}
+.speaker__topic{color:var(--text);font-weight:600;margin-bottom:8px}
+.speaker__desc{color:var(--muted);font-size:14px}
+.speaker__go{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--sp,var(--accent))}
+.theme{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.theme h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:10px;align-items:center}
+.theme h3 span{font-family:var(--mono);color:var(--accent);font-size:14px}
+.theme p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.timeline{position:relative;margin-left:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl{position:relative;margin-bottom:20px}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl__time{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.tl__title{font-weight:700;margin:3px 0}
+.tl__desc{color:var(--muted);font-size:14px}
+.footer{margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding:58px 0 40px}.section{padding:46px 0 0}.card{padding:20px 20px}.wrap{padding:0 18px 90px}}
+
+:root{--accent:#2dd4bf;--accent-2:#10b981;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar__inner"><span class="topbar__brand">2026·06·13 · 珀斯华人 IT Meetup</span><a href="../index.html">← 返回总览</a></div></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero__eyebrow">建筑师转 AI 产品 / Data Science</div>
+    <h1 class="hero__title">从建筑师到 AI 产品：用领域知识喂出一个真实赚钱的 MVP</h1>
+    <p class="hero__sub">五年美国注册建筑师转码 Data Science，把建筑师最繁琐的「像素图纸转专业蓝图」痛点做成 WooTan —— 90+ 用户、100+ 平面图、700-800 美元缓慢增长收入，全部 AI 模型自训练、零外部依赖。</p>
+    <div class="hero__meta">
+      <span class="chip">嘉宾 <b>Grace</b></span>
+      <span class="chip">日期 <b>2026-06-13</b></span>
+      <span class="chip">时间 <b>15:00 起 · 第二场</b></span>
+      <span class="chip">时长 <b>约 30 分钟</b></span>
+      <span class="chip">产品 <b>WooTan</b></span>
+      <span class="chip">来源 <b>现场逐字转录</b></span>
+    </div>
+  </header>
+  <main>
+
+    <!-- 板块1：演讲全景 / 内容大纲 -->
+    <section class="section" id="outline">
+      <div class="section__label">OUTLINE · 演讲全景</div>
+      <h2 class="section__title">这场分享讲了什么</h2>
+      <p class="section__intro">Grace 以「Junior + 做过一个真实产品的 Junior」自我定位，从个人转行经历讲到 AI 产品从 0 到上线、再到 B2B 市场的真实阻力。以下逐个子话题展开。</p>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">01</span>背景与转行：建筑师如何被 GPT「顛覆」</h3>
+        <ul>
+          <li>本科在<b>英国</b>读建筑，后赴<b>美国</b>读建筑并工作几年，做过<b>落地的项目管理与设计</b>经验，是<b>美国注册建筑师</b>、<b>五年工作经验</b>，自称「老游子」。</li>
+          <li>疫情时决定<b>回国</b>，在国内工作两年，「疯狂加班、内卷」，受到「社会的毒打」。</li>
+          <li>2023 年 GPT 出来，「完全顛覆了我对程序员的一个印象」——此前以为程序员就是疯狂写代码、对着看不懂的 Terminal。</li>
+          <li>真正的认知转折点是接触到 <b>Prompt</b> 这个词：可以用自然语言向机器表达需求。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">02</span>第一次被 AI 震撼：小学图书馆设计案例</h3>
+        <ul>
+          <li>当时正要做一个<b>小学图书馆</b>设计，只有一个模糊想法：希望是「绿色的、自然的、充满童趣的空间」。</li>
+          <li>让 GPT 生成一段英文 Prompt，喂给生图平台 <b>Mid Journey</b>（转录作 Meet Journey），几分钟内迭代出大量风格方案。</li>
+          <li>先用 AI 图给客户/老板看，确定风格后再开始做 Model（建模），「完全顛覆了我整个的工作流」。</li>
+          <li>结论：23 年起意识到「可能再不学就来不及了」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">03</span>转码学习：从零到 UWA Data Science</h3>
+        <ul>
+          <li>2024 年 2 月入读 <b>UWA</b>，专业选了 <b>Data Science</b>：想同时学数学、编程、Machine Learning，当时这些都是「没有任何基础的全新概念」。</li>
+          <li>用做建筑设计的方法学习——「分析它的意图，然后一步一步」，成绩约 <b>89（军科89）</b>，自评算「小学霸」。</li>
+          <li>清醒认知：「成绩其实在找工作的时候是最不重要的一个东西。」</li>
+          <li>去年年底毕业后曾很迷茫：继续做 Data、回去做建筑师、还是转行做 AI，都很难选。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">04</span>现职：能源公司 AI &amp; Automation Assistant</h3>
+        <ul>
+          <li>现就职于能源公司 <b>Bright Connect</b>，职位 <b>AI and Automation Assistant</b>。</li>
+          <li>老板们「非常非常拥抱 AI」，每天 webcoding、everything，团队用 <b>Cloud（Claude）</b>跟着老板开发一切在 business 中真能解决问题的东西。</li>
+          <li>需求大到「改变整个 financial 系统」，小到「某个东西还没有 MCP，那我们就做一个 MCP 连接系统」。</li>
+          <li>关键：老板的需求是<b>真实的</b>，而且<b>跟着 business 在变</b>——有需求就让团队开发出来。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">05</span>Launch Lab AI Program：实战创业项目</h3>
+        <ul>
+          <li>由机构 <b>iCloud</b> 主办的实战项目 <b>Launch Lab AI Program</b>，每周五下午 <b>2-5 点 on site</b>，每期 <b>10-15 人</b>，每个人做自己的 AI product。</li>
+          <li>流程：自己想要解决什么问题 → 自己搭产品；过程中有不同 <b>mentor</b> 讲解，从如何 <b>validate idea</b> 到 <b>MVP</b>，还有 technical workshop。</li>
+          <li><b>免费</b>。第二期开放中：<b>7 月到 10 月</b>，<b>6 月 25 号截止</b>，可在线报名。</li>
+          <li>产出：<b>certificate</b>、可写成 internship experience、最重要是真的从 0 做出一个 AI product——对 Junior 找工作是极有用的经验。</li>
+          <li>Mentor 是行业大佬，有 networking 价值：会发工作到群里、帮忙内推。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">06</span>选题：建筑全周期里一个繁琐而真实的痛点</h3>
+        <ul>
+          <li>建筑行业流程极长：从买地、设计、规划，到施工、建成、后期维护，项目周期非常长，「很多很多流程可以被 AI 优化」。</li>
+          <li>选的是自己做建筑时<b>最繁琐</b>的环节：建筑师收到的常常「不是图纸，是一张图片」——矢量化图纸被压成了<b>像素化图片</b>。</li>
+          <li>场景：买了 house 想翻新/装修，拿到的就是这种图片；要变成能编辑、能在软件里工作的专业图纸，需要格式转换。</li>
+          <li>痛点：现有「暴力转换」只能尽量识别出线，<b>没有任何语义</b>——不知道哪是墙、哪是门。手动描可能要几个小时，大 apartment 多层复杂可能要<b>好几天</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">07</span>WooTan：产品形态、定价与上线节奏</h3>
+        <ul>
+          <li>第 <b>5 周</b> launch MVP，名为 <b>WooTan</b>。设想：「只需花一杯咖啡的价格，就像雇了一个机器人」，用等一杯咖啡的时间把传统几小时甚至上天的工作流变成几分钟。</li>
+          <li>价值主张：解放建筑师时间，让他们 focus 在真正的设计上，而不是把 90% 时间花在 dirty work 准备工作。</li>
+          <li>定价：核心功能<b>「一杯咖啡」按次付费</b>；AI 有局限，额外提供<b>人工兜底</b>选项，价格是<b>「一顿饭钱」</b>。</li>
+          <li>所见即所得：<b>先 preview 结果，满意再下载付费</b>，而不是先收钱再让用户失望。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">08</span>市场成绩与迭代飞轮</h3>
+        <ul>
+          <li>第 <b>11 周</b>（MVP 上线约 5 周后）：约 <b>90 多个用户</b>、上传 <b>100 多张平面图</b>，收入约 <b>400 美元</b>；现在约 <b>700-800 美元</b>，是<b>缓慢增长</b>的。</li>
+          <li>本地测很难发现真正的 bug；launch 之后就是「无限地改」，各种用户、各种意见。</li>
+          <li>产品逐渐稳定后，若真符合需求，用户「就像去咖啡店买咖啡」一样会<b>回购</b>、时不时来用一下。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">09</span>Q&amp;A：用户获取、竞品、训练、B2B 阻力、市场窗口</h3>
+        <ul>
+          <li><b>用户从哪来</b>：靠自己本来就在建筑行业的人脉——一个建筑师用了觉得好，会告诉同事朋友，形成口碑/网络效应。</li>
+          <li><b>竞品</b>：第二周就要做竞品调查；当时市场上<b>没有同类产品</b>，验证了独特性。</li>
+          <li><b>训练</b>：需要 <b>supervised</b> 监督式训练，手动标注墙、门窗等部位；网上有一些 <b>open 的 data source</b> 可用。</li>
+          <li><b>B2B 之痛</b>：向流程已固化的公司卖整套新软件极难——光布一个 meeting 都很久。应聚焦<b>易整合的小工具</b>。</li>
+          <li><b>市场窗口</b>：很多老板「并不是很 open AI」，只会用 ChatGPT 聊天，不知道 AI 到底能帮什么——现在仍有窗口，但会随普及关闭。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块2：核心知识点 -->
+    <section class="section" id="knowledge">
+      <div class="section__label">KEY POINTS · 核心知识点</div>
+      <h2 class="section__title">方法论与判断标准</h2>
+      <p class="section__intro">从「怎么选题」到「怎么卖」，Grace 把做第一个 AI 产品的关键判断浓缩成几条可复用的原则。</p>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">A</span>选题：卡点从来不是 technical，而是「不知道要做什么」</h3>
+        <ul>
+          <li>在 Launch Lab 里，大家最大的卡点根本不是技术——有 AI、有 Cloud 都能实现，<b>真正的难是不知道自己要做什么</b>。</li>
+          <li>「有时候你赢在这个 idea 上，这个产品就已经赢了一半。」</li>
+          <li>从开始到后面，很多人的想法<b>改了四五轮、五六轮</b>，每周都在变——所以想 7 月参加的人现在就该开始想。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">B</span>找痛点：从自己的 domain 出发，找「真实且重复」的活</h3>
+        <ul>
+          <li>从熟悉的领域出发——每个人都有不同的 domain。多跟<b>有痛点的人</b>聊。</li>
+          <li>判断标准：<b>很耗时、重复性很高</b>，又是 AI 擅长的<b>结构化 / 流程优化</b>；解决这种痛点，对方<b>愿意付费</b>。</li>
+          <li>「最好做 AI 产品的就是那些老板去做，他们最知道自己要解决什么」——但老板经验多却没编过码，不太会做，这个 <b>gap</b> 就是机会。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">C</span>领域知识 × AI 技能：唯一命题</h3>
+        <ul>
+          <li>AI 把 technology 的 skill 门槛降低了，<b>domain knowledge 反而变得更重要</b>。</li>
+          <li>「你不可能以后只是一个程序员……如果你不懂技术、不懂客户需求到底在哪里,你很难做到一个让他满意的产品。」</li>
+          <li>居安思危：当有一天 AI 强到客户能自己给自己做，「那他为什么还要再找你?」——所以要趁窗口期行动。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">D</span>用户采用（adoption）：先 demo、再试用、最后付费</h3>
+        <ul>
+          <li>开发者太熟悉自己的产品，但新用户「不知道从哪里开始、不知道怎么用」，常常是 <b>UI 不够 user friendly</b>。</li>
+          <li>用<b>用户行为监测/录屏（recording）</b>平台，看用户到底卡在哪里，针对性优化。</li>
+          <li>路径：<b>做 demo 给他看跑一遍 → 让他自己试 → 结果符合预期 → 再付费</b>。绝不能让他直接付费，否则「来一次觉得很难吃就不来了」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">E</span>技术栈与自训练：零外部依赖、零运行成本</h3>
+        <ul>
+          <li>用<b>多个独立模型</b>分别检测墙体、门窗、文字注解，再清理 geometry 让整体变 clean——模拟建筑师从手画到 AI 驱动的工作流。</li>
+          <li>文字处理：先把图上文字读取出来，再<b>映射到它应在的位置</b>。</li>
+          <li>整条 detection pipeline <b>全部自己 AI training、自己的 model</b>，<b>没有外部依赖</b>，因此几乎<b>没有运行成本</b>。</li>
+          <li>开发投入：第一周发现问题、第二周验证，「真的就三周时间」集中做了前后端、数据库、模型 tuning；为此第一次买了 <b>Cloud 的 Max 订阅</b>。</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Cloud / Claude</span>
+          <span class="tag">Cloud Max</span>
+          <span class="tag">Cursor (免费 credit)</span>
+          <span class="tag">Mid Journey</span>
+          <span class="tag">Prompt</span>
+          <span class="tag">MCP</span>
+          <span class="tag">webcoding</span>
+          <span class="tag">supervised training</span>
+          <span class="tag">数据标注</span>
+          <span class="tag">行为录屏监测</span>
+          <span class="tag">AutoCAD → Revit</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">F</span>B2B 的现实：别卖整套软件，卖能嵌进去的小工具</h3>
+        <ul>
+          <li>建筑软件生态<b>碎片化</b>：N 多画图软件、N 多建模软件，市场上没有统一平台。</li>
+          <li>案例：<b>NVIDIA（英伟达）</b>对建筑设计流程「出手」，做了一个从手绘异象图到建模渲染的 <b>agent</b> 一条龙流程——但<b>要买它的电脑</b>，对建筑公司不现实，因为硬件软件都是固定的。</li>
+          <li>「重新给你生成一个新软件」公司不会买：<b>无数历史遗留图纸不可能动</b>。</li>
+          <li>同期团队做<b>律所（2B）</b>产品的教训：律所已有成熟工作流，「光布一个 meeting 就很久」，且要证明「真的比现在好」，销售周期极长，一个人很难卖。</li>
+          <li>软件迁移惯性极大：建筑业从 <b>AutoCAD 转 Revit</b> 用了<b>十几年</b>才真正切换。除非出现「革命性的东西」逼所有人去抓，否则就先抓细节小工具。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">G</span>AI 的局限：图够不够清晰，决定它能不能干</h3>
+        <ul>
+          <li>会收到「人一眼都看不清楚」的奇怪图纸还想要转——AI 和人干的是同一件事，<b>图够清晰才行</b>。</li>
+          <li>人（建筑师）凭经验就知道哪是门窗、不需要画出来；AI 需要图本身足够清晰，「我手都看不清、眼睛都看不明白的」做不了。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3 class="card__title"><span class="idx">H</span>founder 心态：第一个产品先「做出来」，赚钱靠天命</h3>
+        <ul>
+          <li>「第一个产品,我当时想法就是能做出来就行,我还没有从头搭过一个 AI 产品,至于能不能赚钱,就听天由命吧。」</li>
+          <li>没有这个项目，自己「知道需要做但不会真的去做」——10 周 deadline + 看到小伙伴陆续 launch 的同侪鼓励，提供了动力与责任感。</li>
+          <li>每周五要做 presentation：本周做了什么、进度、做了几个 interview、prototype 第一版长什么样——逼着每周迭代。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块3：PPT / 幻灯片重现 -->
+    <section class="section" id="slides">
+      <div class="section__label">SLIDES · 幻灯片重现</div>
+      <h2 class="section__title">PPT 内容重现</h2>
+      <p class="section__intro">以下为根据演讲内容合理重建的「幻灯片级别」要点，<b>非原始 PPT 截图</b>，仅为帮助理解演讲结构而做的内容重现。</p>
+      <div class="slidegrid">
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 01</div>
+          <div class="slide__title">我是谁</div>
+          <div class="slide__body">五年经验<b>美国注册建筑师</b> → UWA <b>Data Science</b>（2024.02 入学，成绩约 89）→ 现任能源公司 Bright Connect 的 <b>AI &amp; Automation Assistant</b>。「老游子」：英国、美国、中国。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 02</div>
+          <div class="slide__title">23 年的转折：Prompt 改变认知</div>
+          <div class="slide__body">GPT 让我第一次知道 <b>Prompt</b>。小学图书馆案例：GPT 生成英文 prompt → <b>Mid Journey</b> 几分钟迭代风格 → 先给客户看再建模。「再不学就来不及了。」</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 03</div>
+          <div class="slide__title">Launch Lab AI Program</div>
+          <div class="slide__body">iCloud 主办 · 每周五 2-5pm on site · 每期 10-15 人 · <b>免费</b>。第二期 7-10 月，<b>6/25 截止</b>。产出 certificate + internship 经历 + 一个真实 AI 产品 + mentor networking。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 04</div>
+          <div class="slide__title">建筑全周期里的痛点</div>
+          <div class="slide__body">买地→设计→规划→施工→维护，周期极长。收到的常是<b>像素化图片</b>而非可编辑图纸。暴力转换只识别线、<b>无语义</b>，手动可耗几小时到<b>好几天</b>。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 05</div>
+          <div class="slide__title">WooTan：价值主张</div>
+          <div class="slide__body">「一杯咖啡的价格，像雇了一个机器人。」把几小时/上天的工作流压成<b>几分钟</b>，解放建筑师，让他们 focus 设计而非 <b>90% 的 dirty work</b>。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 06</div>
+          <div class="slide__title">核心 Feature：墙体检测</div>
+          <div class="slide__body">墙体类型多、粗细各异，传统 tracing 一根根描要好几小时。算法让用户拾取不同类型 → <b>AI/model 检测</b> → 输出 clean geometry，模拟建筑师工作流。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 07</div>
+          <div class="slide__title">更多 Feature：门窗 + 文字 + 定制</div>
+          <div class="slide__body">门窗用<b>额外 model</b> 识别，可改类型满足客户定制需求；图上文字先读取再<b>映射到正确位置</b>。整条 pipeline <b>自训练、零外部依赖、零运行成本</b>。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 08</div>
+          <div class="slide__title">定价 &amp; 所见即所得</div>
+          <div class="slide__body"><b>先 preview 满意再付费下载</b>，给客户「所见即所得」。核心一杯咖啡价；AI 有局限，提供<b>人工兜底</b>选项（一顿饭钱）。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 09</div>
+          <div class="slide__title">上线数据（第 11 周）</div>
+          <div class="slide__body"><b>90+ 用户</b> · <b>100+ 平面图</b> · 收入 <b>$400 → 现 $700-800</b>，缓慢增长。launch 后无限改 bug；符合需求即<b>回购</b>，像去咖啡店买咖啡。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 10</div>
+          <div class="slide__title">用户从哪来：网络效应</div>
+          <div class="slide__body">靠自身<b>建筑行业人脉</b>拿到首批用户，一人用得好就口碑传给同事朋友。反例：朋友做老年人定时呼叫产品，痛点真实却<b>认识不到目标用户</b>。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 11</div>
+          <div class="slide__title">B2B 卖整套软件 = 死路</div>
+          <div class="slide__body">NVIDIA 建筑 agent 要绑硬件、新软件没人买、历史图纸动不了；律所 2B 销售周期极长。结论：<b>做能嵌进既有流程的小工具</b>。AutoCAD→Revit 用了十几年。</div>
+        </div>
+
+        <div class="slide">
+          <div class="slide__num">SLIDE 12</div>
+          <div class="slide__title">给后来者的方法论</div>
+          <div class="slide__body">卡点不是 technical 而是「不知道做什么」；从自己 domain 找<b>真实且重复</b>的痛点；<b>domain × AI</b> 是唯一命题；趁老板们还没 open AI 的<b>窗口期</b>动手。</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 板块4：金句 -->
+    <section class="section" id="quotes">
+      <div class="section__label">QUOTES · 现场金句</div>
+      <h2 class="section__title">原话摘录</h2>
+      <p class="section__intro">以下为逐字引用（繁体原文照抄），并标注时间戳。</p>
+
+      <div class="quote">
+        然後拆GPT出來以後，我就開始聽到一個詞叫Prompt，就是你可以用自然語言去跟機器跟電腦說你的需求，它可以幫你回答一個事情。
+        <cite>— Grace · 00:01:56–00:02:35</cite>
+      </div>
+
+      <div class="quote">
+        但是呢成績其實在找工作的時候是最不重要的一個東西。
+        <cite>— Grace · 00:03:56–00:04:33</cite>
+      </div>
+
+      <div class="quote">
+        你只需要花一杯咖啡的價格，然後你就感覺你好像僱了一個機器人，你用一個等待咖啡的事情，幾分鐘擺一個幾個小時，一個傳統的幾個小時，甚至上天的一個工作流，變成一個幾分鐘就能搞定的一個流程。
+        <cite>— Grace · 00:10:24（WooTan 价值主张）</cite>
+      </div>
+
+      <div class="quote">
+        而不是把90%的時間，花在這些dirty work準備工作的東西。
+        <cite>— Grace · 00:10:24–00:10:58</cite>
+      </div>
+
+      <div class="quote">
+        大家這個卡點其實根本不是technical的問題……最大的問題就是他們不知道自己要做什麼……有時候你可能贏在這個idea上，你就，這個產品就已經贏了一半了。
+        <cite>— Grace · 00:15:42–00:16:16</cite>
+      </div>
+
+      <div class="quote">
+        再加上AI現在把這個technology的這個skill又降低，那你的domain knowledge又變得更加重要……如果你不懂這個客戶的需求到底在哪裏，你很難做到一個讓他滿意的產品。
+        <cite>— Grace · 00:22:30–00:23:35</cite>
+      </div>
+
+      <div class="quote">
+        第一個產品，我當時想法就是能做出來就行，我還沒有從頭搭過一個AI產品，至於能不能賺錢，就聽天由命吧。
+        <cite>— Grace · 00:20:21–00:20:54</cite>
+      </div>
+
+      <div class="quote">
+        他們可能是沒有AI的這個知識，但他們有真正的痛點，你去多跟一些有痛點的人去聊……你幫他解決這個痛點，他是願意付費的。
+        <cite>— Grace · 00:16:16–00:17:05</cite>
+      </div>
+    </section>
+
+    <!-- 板块5：关键 takeaways -->
+    <section class="section" id="takeaways">
+      <div class="section__label">TAKEAWAYS · 可执行结论</div>
+      <h2 class="section__title">带得走的 9 条</h2>
+      <div class="takeaways">
+        <div class="takeaway">先解决「做什么」，再解决「怎么做」。技术有 AI 兜底，最难的是定义出一个真实且重复的痛点——这一步赢了，产品就赢了一半。</div>
+        <div class="takeaway">从你自己的 domain 出发。每个人都有熟悉的领域，去找那些「很耗时、重复性高、可结构化」的活，并多跟有痛点的人聊。</div>
+        <div class="takeaway">domain knowledge × AI skill 是唯一命题。AI 拉低了技术门槛，反而让懂业务、懂客户需求的人更值钱。</div>
+        <div class="takeaway">MVP 要快：集中三周就能做出前后端、数据库、模型 tuning。本地测发现不了真 bug，launch 后用录屏看用户卡点、无限迭代。</div>
+        <div class="takeaway">降低用户门槛：先 demo、再让用户试、结果满意才付费。所见即所得（先 preview 后付费）+ 人工兜底，能显著提升 adoption。</div>
+        <div class="takeaway">用户获取靠你自己的人脉网络。一个满意用户会口碑扩散；如果你触达不到目标用户，再真实的痛点也卖不出去。</div>
+        <div class="takeaway">第二周就做竞品调查，并评估技术可行性——有些好想法现在的技术还实现不了，要早评估。</div>
+        <div class="takeaway">B2B 别卖整套软件，卖能嵌进既有流程的小工具。流程固化的公司迁移成本巨大（AutoCAD→Revit 用了十几年）。</div>
+        <div class="takeaway">趁市场窗口期行动。很多老板还不懂 AI 能帮什么，机会窗口存在但会随普及关闭；第一个产品的目标是学习与经历，不是立刻赚钱。</div>
+      </div>
+    </section>
+
+    <!-- 板块6：待办 -->
+    <section class="section" id="todo">
+      <div class="section__label">TODO · 待办事项</div>
+      <h2 class="section__title">行动清单（整理自现场纪要）</h2>
+      <div class="card">
+        <h3 class="card__title"><span class="idx">★</span>Grace</h3>
+        <div class="todo"><span class="todo__box"></span><span>持续根据用户反馈迭代 WooTan（进行中）。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>在 <b>2026-06-25</b> 前准备申请 Launch Lab AI Program 第二期。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>探索扩展建筑图检测准确度与定制化 AI 产品功能（进行中）。</span></div>
+      </div>
+      <div class="card">
+        <h3 class="card__title"><span class="idx">★</span>全体参与者</h3>
+        <div class="todo"><span class="todo__box"></span><span>持续思考适合 AI 产品开发的「领域特定痛点」（进行中）。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>启动新 AI 产品项目前，先做现有竞品调查（进行中）。</span></div>
+      </div>
+      <div class="card">
+        <h3 class="card__title"><span class="idx">★</span>计划主办方</h3>
+        <div class="todo"><span class="todo__box"></span><span>于 <b>2026-06-25</b> 前向潜在申请者推广 Launch Lab AI Program。</span></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer"><span>2026-06-13 珀斯华人 IT Meetup · Grace 场</span><span>内容整理自现场转录 · PPT 部分为内容重现</span></footer>
+</div>
+</body>
+</html>

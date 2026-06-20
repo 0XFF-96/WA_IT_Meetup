@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bright · 分享 | 2026-06-13 珀斯华人 IT Meetup</title>
+<style>
+:root{
+  --accent:#ff9f1c; --accent-2:#ff6b35;
+  --bg:#0b0e14; --bg-2:#0f131c; --surface:#151a24; --surface-2:#1b212d;
+  --border:#252c3a; --text:#e8ecf3; --muted:#9aa6b8; --faint:#6b7689;
+  --radius:16px;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 760px at 82% -12%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%), var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 120px}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%, transparent);border-bottom:1px solid var(--border)}
+.topbar__inner{max-width:940px;margin:0 auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar__brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text)}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s}
+.topbar a:hover{color:var(--accent)}
+.hero{padding:84px 0 52px;border-bottom:1px solid var(--border)}
+.hero__eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero__eyebrow::before{content:"";width:30px;height:2px;background:var(--accent)}
+.hero__title{font-size:clamp(34px,6.2vw,62px);line-height:1.06;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.hero__sub{font-size:clamp(16px,2.3vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+.section{padding:58px 0 0}
+.section__label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.section__title{font-size:clamp(23px,3.4vw,32px);font-weight:780;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.section__title::before{content:"";width:9px;height:26px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));flex-shrink:0}
+.section__intro{color:var(--muted);margin:0 0 26px;max-width:740px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.card__title{font-size:18px;font-weight:720;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;color:#fff}
+.card__title .idx{font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--text)}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+.card li b{color:#fff;font-weight:650}
+.slidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.slide{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;min-height:150px;display:flex;flex-direction:column}
+.slide__num{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide__title{font-weight:720;font-size:16px;margin:12px 0 9px;color:var(--accent);line-height:1.35}
+.slide__body{font-size:13.5px;color:var(--muted);line-height:1.62}
+.slide__body b{color:var(--text)}
+.quote{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%, var(--surface));border-radius:0 12px 12px 0;padding:20px 24px;margin:16px 0;font-size:17.5px;line-height:1.72;color:#f3f5f9}
+.quote cite{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 13%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%, transparent)}
+.takeaways{display:grid;gap:12px;counter-reset:t}
+.takeaway{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px;align-items:flex-start}
+.takeaway::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:700;flex-shrink:0;padding-top:2px}
+.todo{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.todo:last-child{border-bottom:none}
+.todo__box{width:17px;height:17px;border:1.5px solid var(--accent);border-radius:5px;flex-shrink:0;margin-top:5px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.speaker{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+.speaker::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sp,var(--accent)),transparent)}
+.speaker:hover{transform:translateY(-5px);border-color:var(--sp,var(--accent));box-shadow:0 18px 40px -22px var(--sp,var(--accent))}
+.speaker__name{font-size:22px;font-weight:800;margin:6px 0 4px}
+.speaker__role{font-family:var(--mono);font-size:12px;color:var(--sp,var(--accent));margin-bottom:14px}
+.speaker__topic{color:var(--text);font-weight:600;margin-bottom:8px}
+.speaker__desc{color:var(--muted);font-size:14px}
+.speaker__go{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--sp,var(--accent))}
+.theme{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.theme h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:10px;align-items:center}
+.theme h3 span{font-family:var(--mono);color:var(--accent);font-size:14px}
+.theme p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.timeline{position:relative;margin-left:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl{position:relative;margin-bottom:20px}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl__time{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.tl__title{font-weight:700;margin:3px 0}
+.tl__desc{color:var(--muted);font-size:14px}
+.footer{margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding:58px 0 40px}.section{padding:46px 0 0}.card{padding:20px 20px}.wrap{padding:0 18px 90px}}
+
+:root{--accent:#ff9f1c;--accent-2:#ff6b35;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar__inner"><span class="topbar__brand">2026·06·13 · 珀斯华人 IT Meetup</span><a href="../index.html">← 返回总览</a></div></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero__eyebrow">资深工程师 / 招聘官</div>
+    <h1 class="hero__title">我不招 Junior：AI 平权时代，如何用"生产级应用"自己造经验</h1>
+    <p class="hero__sub">一位有 20 年经验的资深工程师、也是公司招聘官，从面试官视角拆解 AI 时代的求职逻辑——技术已被拉平，真正稀缺的是"谁能为最终产出负责"。</p>
+    <div class="hero__meta">
+      <span class="chip">嘉宾 <b>Bright</b></span>
+      <span class="chip">日期 <b>2026-06-13</b></span>
+      <span class="chip">开始 <b>14:08</b></span>
+      <span class="chip">时长 <b>约 32 分钟</b></span>
+      <span class="chip">经验 <b>20 年 software engineering</b></span>
+      <span class="chip">来源 <b>现场逐字转录 Bright.md</b></span>
+    </div>
+  </header>
+  <main>
+
+    <!-- 板块1：演讲全景 / 内容大纲 -->
+    <section class="section">
+      <div class="section__label">Overview · 演讲全景</div>
+      <h2 class="section__title">这场分享讲了什么</h2>
+      <p class="section__intro">Bright 是公司资深程序员，也是把公司从传统 Financial 行业带进 FinTech / AI 时代的第一位工程师，搭建了整套技术架构，同时身兼招聘官（Jimmy 就是他招进来的）。他面对的听众大多是 UWA 学生、应届或在读毕业生，也有少数工作多年的人。他全程从"面试官 + 招聘官"双重身份，讲清楚了在 AI 平权时代该如何准备找工作。下面把整场分享按子话题逐条展开。</p>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">01</span>开场暴论：为什么"我不招 Junior"</div>
+        <ul>
+          <li><b>企业视角：</b>商业公司（commercial industry）招人是为了 deliver business value，没有意愿把新人当"新手村"从零培养成 senior——training、coaching 一个 Junior 成本高昂。</li>
+          <li><b>Team lead 视角：</b>现在是 AI 时代，Bright 自己从去年到今年"大部分工作已经不自己做了"，每天要 review 大量 AI 产出的代码，已经"审不过来"了，没有余力一边把关 AI 代码、一边带新人。</li>
+          <li><b>结论：</b>公司招的人必须能"独当一面"、能真正 take responsibility、把东西落地并提高商业价值。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">02</span>技术平权时代：20 年经验也没有代码优势</div>
+        <ul>
+          <li>Bright 直言：即使有 20 年 software engineering experience，"从代码的角度并不比大家好多少"——任何人在 AI 帮助下都能产出和他同等程度的代码。</li>
+          <li>那他凭什么还站在台上、而不是一个 Junior 站在这里？<b>真正的瓶颈是"谁能承担最终的 responsibility"。</b></li>
+          <li>同样让 AI 写出代码，交给 business 之后能否产生真正价值、谁为最终产出负责——这是他和 business 都最看重的。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">03</span>新人不需要证明自己是"好 Junior"</div>
+        <ul>
+          <li>毕业或找第一份工作时，<b>不需要再证明自己是个好 Junior——因为没有人在招 Junior。</b></li>
+          <li>定义你这个人的不是工作经验，而是<b>你真正做出过什么东西</b>。</li>
+          <li>他给"做出过东西"的定义：<b>拥有一个生产级别（production grade）的应用</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">04</span>简历筛选：他作为面试官真正在看什么</div>
+        <ul>
+          <li>流程：HR 先筛一遍，到他手里他再过一遍；他一天有时筛十几份简历。</li>
+          <li>他<b>首先不看你用过什么技术</b>（虽然也有用），而是看你<b>最近做的项目、是否对口、是否解决了真正的问题</b>。</li>
+          <li>他会真的打开你的 GitHub repo、打开你工作过的公司 website，看你具体负责哪一部分。</li>
+          <li><b>识别"玩具项目"的关键信号：</b>很多人 GitHub 里几个项目什么类型都有，进去只有三四个 commit、一次性打包上去，<b>没有持续的 commit 迭代</b>。真正的生产环境会让你"今天觉得这不好改一下，明天觉得那不好改一下"，commit history 骗不了人。</li>
+          <li>第三个常见问题：简历写"我用了 React 和 Node.js 做了某项目"，却<b>没揭示为什么要做这个项目</b>、解决了什么痛点、怎么 tackle 的。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">05</span>不同公司的"交付价值"光谱（亲身经历）</div>
+        <ul>
+          <li><b>企业级 SaaS 公司（约 2017–2022，做了 5 年）：</b>对宕机几乎零容忍。每次写代码都要 double review，PR review 时间甚至超过写代码时间；别人写完在本机测试，还要把 PR pull 过来在自己本机再测一遍。</li>
+          <li><b>小型初创公司：</b>一切以交付速度为先。产品级 feature 必须按时 deliver，即使出错也没关系，tolerance 很高——甚至 website 当机半小时都 OK，目标是把价值交付出去。</li>
+          <li><b>底层共识：</b>不管企业容忍度高低，所有技术决策最终都要服务于商业要解决的问题。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">06</span>从 Junior 到 Senior 的心路：模式识别</div>
+        <ul>
+          <li>Bright 专业不是 IT，是 electronic marketing（属于 commerce / business 方向）。</li>
+          <li><b>第一份工作（还没毕业）：</b>在 university job board 上接活，给本地 business（landscaping、plumbing 等）做五六页 static website + SEO 优化，几百块一个。当时是 SEO 早期，title/description 写好、放几个 backlink 基本就能排上去。</li>
+          <li><b>第二份：</b>一家做 on-hold message（打电话时听到的"thanks for holding…"录音）的偏门公司，非常注重客户转换（conversion）。</li>
+          <li>慢慢从 marketing journey 的前端做到后端，他发现：<b>不管做什么，底层的"心法"都一样</b>——客户进来→优化 UX 路径→提高 web form 提交→转化成 sales lead。</li>
+          <li><b>判断自己是 Senior 的标志：</b>当你自己做过三五个 project（自己的或别人的），发现自己有了一套喜欢用的程序路径 / 通用模式，就可以自信地说自己是 senior。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">07</span>打破"没经验→没工作→更没经验"死循环：三步法</div>
+        <ul>
+          <li><b>第一步 打磨简历（其实更早就要打磨产品）：</b>没毕业时就该开始做自己的产品。现在有 AI，任何人 vibe coding 就能做出产品——他举例自己 vibe coded 了一个用 Joy-Con 控制鼠标的桌面应用，而他此前从没做过 desktop application。把它放给哪怕一两个真实用户用、离开 localhost，就是"生产级"。然后简历多描述"问题"，而不是"I recently graduated from universities and…"。</li>
+          <li><b>第二步 面试（pass HR 之后）：</b>不同人表现差别很大；可以用 AI 做模拟面试预测问题并练习（详见知识点）。</li>
+          <li><b>第三步 实操（technical interview）：</b>遇到卡技术的公司或技术淡薄的团队这一步必不可少；但若 business owner 直接面，他不懂技术只看人，前两步表现得够 confidence、解决过真问题就足够。</li>
+          <li><b>没有真问题可解？去 freelancer 平台接单</b>——哪怕不赚钱，拉几个项目在手就能快速形成"模式识别"，很多东西其实是通用的。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">08</span>Q&A：私有仓库 / 机密项目怎么写简历</div>
+        <ul>
+          <li>公司 repo 是 private 的，但公司 website 通常是公开的。</li>
+          <li>在简历里<b>描述你帮他们解决了哪些问题、你负责哪部分</b>即可，引用公开 website 提供背景。</li>
+          <li>若是<b>前端问题</b>（如帮他们建了 chatbot、某个 form），面试官能从网页上看到。</li>
+          <li>若是<b>后端问题</b>，只能描述这家公司（如物流行业）遇到什么问题、你解决了什么。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">09</span>Q&A：过不了 HR / phone interview 关怎么办</div>
+        <ul>
+          <li>HR 会卡签证：没有 PR 有时会被卡——<b>Jimmy 当时就被 HR 扔掉、又被捡回来</b>。优先选不卡 PR 的公司会好很多。</li>
+          <li>HR 审查"都有"：越来越多用 AI 打分匹配，也有手动看 keyword 的；公司 HR 系统本身就内置 AI 打分。</li>
+          <li><b>朋友李超的故事：</b>国内七到八年工作经验，简历能过，但前置 phone interview 连续四五家没过、也没反馈，卡了一两个月；一旦过了 phone interview，技术面试一面就过（在欧洲第一个技术面试就过）。说明过了 phone interview 公司对你已有印象，技术面只是验证简历真实性。</li>
+          <li><b>心态：</b>很多情况下连 phone interview、technical interview 都没有，是很正常的，<b>不必把被拒归因到自己身上，多推几下就好。</b></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">10</span>Q&A：mid 想转 senior，该突出工作经验还是 git repo？</div>
+        <ul>
+          <li>已经有工作经验就<b>不必再花太多精力打磨 git repo</b>，git repo 只是加分项（现在面试也会问 personal project）。</li>
+          <li>往上走更看重<b>如何独当一面、拆解一个问题</b>：business 给你一个 problem，你用什么方法拆解、怎么 solve。</li>
+          <li>描述工作经验时少写"我用了什么技术"，多写"我解决了什么问题、我 lead 了什么项目"，技术最后提一点即可。</li>
+          <li>技术栈匹配是双向的：他们用 node 就更 prefer node，看到全是 .NET 可能就不要了——但反过来如果你不想换栈，被筛下来也不是坏事。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">11</span>Q&A：技术面试的具体形式（含本公司标准化流程）</div>
+        <ul>
+          <li><b>观众分享的传统形式：</b>take-home assignment（两三天后下午 5 点截止必须交回）；或现场发一张张纸质考题，逐题口头解释如何解决。</li>
+          <li><b>Bright 公司现在的标准化流程：</b>给一个 real business problem，<b>限时两小时，允许任意使用 AI</b>（CodeX、Claude，用什么都行），看结果，更看你<b>怎么思考、怎么拆解</b>这个问题。</li>
+          <li><b>"变态"细节（同事 Karin 设计）：</b>题目里故意藏了一些 bug，看 candidate 会不会主动问出来——即检验你是把东西全丢给 AI，还是自己也在思考。</li>
+          <li><b>文化适配：</b>最终团队是和人打交道，会看工作风格是否契合。strong opinion 又缺乏弹性的人比较难协作，open-minded 的人更好融入。</li>
+          <li><b>对华人应聘者：</b>最近华人强力简历明显增多（以前很少，偶尔一两个），是好现象，且"我们华人做实验蛮靠谱的"。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">12</span>Q&A：Jimmy 复盘亲历的两小时技术面</div>
+        <ul>
+          <li>被"关在小黑屋"，两个面试官（Bright + 另一同事），约两小时，像一场小型 code contest，好处是可以用自己的电脑。</li>
+          <li>中途还加面了现在的一位 leader：因为对方没时间，在 Jimmy 写代码过程中过来聊了 30 分钟。</li>
+          <li>写完代码要向别人讲解你怎么写的、设计思路是什么、代码有什么问题。</li>
+          <li>题目描述要<b>用自己的语言去拆解，不能直接扔给 AI</b>；AI 返回的代码你得知道写在哪里——面试官最后问的问题，是让你在代码里找到某个逻辑写在哪。</li>
+          <li>还考沟通风格（Bright 也提到）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">13</span>Q&A：AI 出现前 / 后两条分界线（在场补充观点）</div>
+        <ul>
+          <li>AI 出现后，Canva、本公司等都已引入"让 candidate 用 AI"来检验其使用 AI 的能力——拥抱 AI 已不可避免。</li>
+          <li>AI 让 junior 也拥有了 senior 写代码的能力（技术平权）；此后比拼的是<b>谁能更好地使用 AI</b>：prompt、如何思考拆解问题、pair coding 时打通所有环路。</li>
+          <li><b>同一个模型、同一个 AI，不同的人用不同的 prompt 会得出不一样的结果</b>——所以面试时也要留意：允许用 AI 的公司，很可能在考验你使用 AI 的能力。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块2：核心知识点 -->
+    <section class="section">
+      <div class="section__label">Key Concepts · 核心知识点</div>
+      <h2 class="section__title">可迁移的方法论与判断标准</h2>
+      <p class="section__intro">把整场分享里散落的观点、流程、标准、工具与数字浓缩成可记忆、可执行的知识点。</p>
+
+      <div class="grid2">
+        <div class="theme"><h3><span>#01</span>生产级 ≠ 上线复杂系统</h3><p>"生产级"的门槛其实很低：只要程序离开 localhost、有哪怕一两个真实用户在用，你就会自动去 take responsibility 把问题修好——这就是生产级环节。</p></div>
+        <div class="theme"><h3><span>#02</span>责任感是真正的护城河</h3><p>代码能力被 AI 拉平后，唯一稀缺的是"谁为最终交付的商业价值负责"。这既是 team lead 看重的，也是 business 看重的。</p></div>
+        <div class="theme"><h3><span>#03</span>commit history 是诚实的</h3><p>玩具项目=几个 repo、三四个 commit、一次性打包。真项目=持续迭代的 commit history。面试官真的会一个个点开看。</p></div>
+        <div class="theme"><h3><span>#04</span>写问题，不要写技术栈</h3><p>简历与面试都应聚焦"解决了什么问题、怎么拆解、怎么 tackle"，而不是罗列 React/Node。技术是怎么解决的已不重要，AI 都能写。</p></div>
+        <div class="theme"><h3><span>#05</span>Senior = 模式识别</h3><p>做过三五个项目后会沉淀出一套自己惯用的程序路径，发现底层心法相通。能识别模式，就跨进了 senior 门口。</p></div>
+        <div class="theme"><h3><span>#06</span>一岗一简历</h3><p>不要一份简历海投。用 AI 按 JD 关键词 + 你做过的真实项目 + 你的说话风格生成；生成几份后做成一个可批量生成的 skill。</p></div>
+        <div class="theme"><h3><span>#07</span>用 AI 做模拟面试</h3><p>让 AI 扮演面试官预测会问的问题，自己录下来对着练。斯里兰卡候选人就这么练，命中了真实题目——因为面试官也是用 AI 准备的。</p></div>
+        <div class="theme"><h3><span>#08</span>拒绝不必归因到自己</h3><p>连 phone / technical interview 都没有很常见。过了 phone interview 说明已有印象，技术面只是验证真实性。坚持多推。</p></div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">production grade</span>
+        <span class="tag">vibe / web coding</span>
+        <span class="tag">AI agent</span>
+        <span class="tag">agentic code</span>
+        <span class="tag">CodeX</span>
+        <span class="tag">Claude</span>
+        <span class="tag">prompt</span>
+        <span class="tag">pair coding</span>
+        <span class="tag">PR review</span>
+        <span class="tag">take-home assignment</span>
+        <span class="tag">SEO / backlink</span>
+        <span class="tag">freelancer</span>
+        <span class="tag">git commit history</span>
+        <span class="tag">Joy-Con desktop app</span>
+        <span class="tag">job description (JD)</span>
+        <span class="tag">visa / PR 筛查</span>
+      </div>
+    </section>
+
+    <!-- 板块3：PPT / 幻灯片重现 -->
+    <section class="section">
+      <div class="section__label">Slides · 幻灯片重现</div>
+      <h2 class="section__title">演讲的"幻灯片级"要点</h2>
+      <p class="section__intro">以下为基于演讲内容的合理重建（<b>内容重现</b>，非原始幻灯片）。每张"幻灯片"对应一个核心论点。</p>
+
+      <div class="slidegrid">
+        <div class="slide">
+          <div class="slide__num">SLIDE 01 · TITLE</div>
+          <div class="slide__title">我不招 Junior</div>
+          <div class="slide__body">从面试官 / 招聘官视角，讲 AI 时代毕业生该如何准备找工作。讲者：<b>Bright</b>，20 年软件工程经验。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 02</div>
+          <div class="slide__title">为什么企业不招新人</div>
+          <div class="slide__body">商业公司要 <b>deliver business value</b>，不愿把人当"新手村"从零培养；training / coaching 成本高。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 03</div>
+          <div class="slide__title">为什么 team lead 不带新人</div>
+          <div class="slide__body">AI 时代我每天 <b>review 海量 AI 代码已审不过来</b>，没余力同时把关 AI 代码 + 带新人。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 04</div>
+          <div class="slide__title">技术平权时代</div>
+          <div class="slide__body">20 年经验在 AI 加持下也无代码优势。<b>真正的瓶颈：谁能承担最终 responsibility。</b></div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 05</div>
+          <div class="slide__title">你不必证明是好 Junior</div>
+          <div class="slide__body">没人招 Junior。定义你的不是工作经验，而是<b>你做出过什么</b>——拥有一个 production grade 的应用。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 06</div>
+          <div class="slide__title">面试官在简历里看什么</div>
+          <div class="slide__body">不先看技术栈，先看<b>最近项目是否对口、是否解决真问题</b>；真的打开你的 GitHub 和公司官网。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 07</div>
+          <div class="slide__title">玩具项目 vs 生产项目</div>
+          <div class="slide__body">三四个 commit、一次性打包 = 玩具。<b>持续迭代的 commit history</b> 才证明你真做过。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 08</div>
+          <div class="slide__title">不同企业的交付光谱</div>
+          <div class="slide__body">SaaS：宕机零容忍、PR review &gt; 写代码时间。初创：速度优先、当机半小时也 OK。<b>共识：技术服务于商业。</b></div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 09</div>
+          <div class="slide__title">我的 Junior→Senior 之路</div>
+          <div class="slide__body">从 marketing / SEO 起步（static website + backlink），做到后端，发现<b>底层心法相通</b> = 模式识别。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 10</div>
+          <div class="slide__title">打破死循环 · 三步</div>
+          <div class="slide__body">① 打磨简历（更早打磨产品）② 面试（AI 模拟练习）③ 实操 technical interview。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 11</div>
+          <div class="slide__title">自己造经验</div>
+          <div class="slide__body">用 vibe coding 解决任意真问题（如 Joy-Con 控鼠标），放给真实用户用，<b>离开 localhost 即生产级</b>。没题就去 freelancer 接单。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 12</div>
+          <div class="slide__title">本公司技术面 = 用 AI 解题</div>
+          <div class="slide__body">真 business problem + 限时 2 小时 + 随便用 AI；<b>题里藏 bug</b> 看你是否主动思考；考拆解与沟通。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 13</div>
+          <div class="slide__title">AI 前 / 后的分界</div>
+          <div class="slide__body">比拼从"写代码能力"转向"用 AI 的能力"：prompt、拆解、pair coding 打通环路。同模型不同 prompt 结果不同。</div>
+        </div>
+        <div class="slide">
+          <div class="slide__num">SLIDE 14 · TAKEAWAY</div>
+          <div class="slide__title">拥有一个生产级应用</div>
+          <div class="slide__body">用它解决真问题——<b>从那一刻起，你就不再只是个新人。</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块4：金句 -->
+    <section class="section">
+      <div class="section__label">Quotes · 金句（原文逐字）</div>
+      <h2 class="section__title">最有记忆点的原话</h2>
+      <p class="section__intro">以下均为现场原话逐字引用（繁体中文照抄），并标注时间戳。</p>
+
+      <div class="quote">「我不找主女兒。 這是我跟任何人說的時候我都說我不找主女兒。」
+        <cite>00:04:11–00:04:34 ·（即"我不招 Junior"）</cite></div>
+
+      <div class="quote">「我即使有20年的software engineering experience，並不代表我就比大家好多少。 從代碼的角度來說，你們任何一個人用AI的幫助下可以產出跟我一樣程度的代碼，我沒有任何優勢。」
+        <cite>00:06:40–00:07:03</cite></div>
+
+      <div class="quote">「真正的瓶頸是在我看來啊，是誰能承擔最終的responsibility。」
+        <cite>00:07:04–00:07:26</cite></div>
+
+      <div class="quote">「你們需要做的是需要把就是說定義你這個人不是說你的工作經驗了，而是你真正做出過什麼東西來。 而這個做出什麼東西來，我的定義是擁有一個生產級別的應用。」
+        <cite>00:08:09–00:08:30</cite></div>
+
+      <div class="quote">「只有當你的產品真正到生產環境的時候，你才能說我真正做過這個產品，而不是說我用了這個技術做了這個產品。」
+        <cite>00:09:30–00:09:57</cite></div>
+
+      <div class="quote">「哪怕只有一兩個用戶，你幫他們解決問題，這也是生產級的環節。 因爲就已經離開了你本地的local host了，這就是一個生產級的環節。」
+        <cite>00:18:50–00:19:15</cite></div>
+
+      <div class="quote">「一定要擁有一個生產級別的應用解決真問題，從那一刻起你就不再是專家了。」
+        <cite>00:23:07–00:23:25 ·（语境：从那一刻起你就不再只是个新人 / take away）</cite></div>
+
+      <div class="quote">「他故意隱藏了一些bug……他會看這個candidate有沒有問出這個問題來，也就是說他是直接把東西全丟給AI了，還是自己也去思考。」
+        <cite>00:31:34–00:32:02</cite></div>
+    </section>
+
+    <!-- 板块5：takeaways -->
+    <section class="section">
+      <div class="section__label">Takeaways · 关键结论</div>
+      <h2 class="section__title">可执行的行动清单</h2>
+      <div class="takeaways">
+        <div class="takeaway">别再以"好 Junior"为目标。立刻去做一个能解决真问题、有真实用户使用的 production grade 应用——离开 localhost 就算数。</div>
+        <div class="takeaway">让 commit history 替你说话：持续迭代、不要一次性打包上传。面试官真的会逐个点开你的 GitHub。</div>
+        <div class="takeaway">简历和面试都聚焦"我解决了什么问题、怎么拆解、怎么 tackle"，而不是罗列技术栈；技术最后提一句即可。</div>
+        <div class="takeaway">一岗一简历：用 AI 按 JD 关键词 + 你真实做过的项目 + 你的语气生成，做成可批量复用的 skill；不要海投同一份。</div>
+        <div class="takeaway">用 AI 做模拟面试：让它扮演面试官出题，把自己录下来反复练，降低紧张、理清表达。</div>
+        <div class="takeaway">没有真项目就去 freelancer 平台接单，哪怕不赚钱；做过三五个就会形成"模式识别"，很多东西其实通用。</div>
+        <div class="takeaway">学会用 AI 解题：练 prompt、练问题拆解、练 pair coding 打通环路——允许用 AI 的面试，往往在考你使用 AI 的能力。</div>
+        <div class="takeaway">技术面要敢于质疑：题目可能故意埋 bug，主动问出来比把一切丢给 AI 更能加分；并且要能讲清自己的设计与代码逻辑。</div>
+        <div class="takeaway">被 HR / phone interview 卡住别过度归因到自己；关注是否卡 PR / 签证，优先选不卡 PR 的公司，坚持多投多推。</div>
+        <div class="takeaway">保持 open-minded 的沟通风格：strong opinion 又缺乏弹性的人难以融入团队，文化适配是真实的录用因素。</div>
+      </div>
+    </section>
+
+    <!-- 板块6：待办 -->
+    <section class="section">
+      <div class="section__label">Action Items · 待办事项</div>
+      <h2 class="section__title">从纪要整理的 Todo</h2>
+      <div class="card">
+        <div class="card__title"><span class="idx">▤</span>全体参与者</div>
+        <div class="todo"><span class="todo__box"></span><span>建置并部署至少一个生产级应用，以展示真实世界问题解决能力（无特定截止日）。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>利用 AI 工具为每个职缺调整简历，以符合职位描述（持续进行）。</span></div>
+      </div>
+      <div class="card">
+        <div class="card__title"><span class="idx">▤</span>求职者（特别是新人与中阶）</div>
+        <div class="todo"><span class="todo__box"></span><span>利用 AI 模拟器练习面试问题，提升自信与表达清晰度（持续进行）。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>准备在面试中说明问题解决方法与所承担的责任。</span></div>
+      </div>
+      <div class="card">
+        <div class="card__title"><span class="idx">▤</span>招聘人员 / HR 团队</div>
+        <div class="todo"><span class="todo__box"></span><span>持续优化 AI 辅助的简历筛选流程，更有效识别具生产经验的应聘者。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>标准化技术面试流程，评估 AI 使用、问题拆解与沟通能力。</span></div>
+      </div>
+      <div class="card">
+        <div class="card__title"><span class="idx">▤</span>Bright / 资深工程师</div>
+        <div class="todo"><span class="todo__box"></span><span>分享更多成功应聘者案例，指导新人。</span></div>
+        <div class="todo"><span class="todo__box"></span><span>提供专注于协助新人晋升中阶的指导或辅导课程。</span></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer"><span>2026-06-13 珀斯华人 IT Meetup · Bright 场</span><span>内容整理自现场转录 · PPT 部分为内容重现</span></footer>
+</div>
+</body>
+</html>

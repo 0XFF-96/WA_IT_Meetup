@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mina · 分享 | 2026-06-13 珀斯华人 IT Meetup</title>
+<style>
+:root{
+  --accent:#ff9f1c; --accent-2:#ff6b35;
+  --bg:#0b0e14; --bg-2:#0f131c; --surface:#151a24; --surface-2:#1b212d;
+  --border:#252c3a; --text:#e8ecf3; --muted:#9aa6b8; --faint:#6b7689;
+  --radius:16px;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 760px at 82% -12%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%), var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 120px}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%, transparent);border-bottom:1px solid var(--border)}
+.topbar__inner{max-width:940px;margin:0 auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar__brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text)}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s}
+.topbar a:hover{color:var(--accent)}
+.hero{padding:84px 0 52px;border-bottom:1px solid var(--border)}
+.hero__eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero__eyebrow::before{content:"";width:30px;height:2px;background:var(--accent)}
+.hero__title{font-size:clamp(34px,6.2vw,62px);line-height:1.06;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.hero__sub{font-size:clamp(16px,2.3vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+.section{padding:58px 0 0}
+.section__label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.section__title{font-size:clamp(23px,3.4vw,32px);font-weight:780;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.section__title::before{content:"";width:9px;height:26px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));flex-shrink:0}
+.section__intro{color:var(--muted);margin:0 0 26px;max-width:740px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.card__title{font-size:18px;font-weight:720;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;color:#fff}
+.card__title .idx{font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--text)}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+.card li b{color:#fff;font-weight:650}
+.slidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.slide{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;min-height:150px;display:flex;flex-direction:column}
+.slide__num{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide__title{font-weight:720;font-size:16px;margin:12px 0 9px;color:var(--accent);line-height:1.35}
+.slide__body{font-size:13.5px;color:var(--muted);line-height:1.62}
+.slide__body b{color:var(--text)}
+.quote{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%, var(--surface));border-radius:0 12px 12px 0;padding:20px 24px;margin:16px 0;font-size:17.5px;line-height:1.72;color:#f3f5f9}
+.quote cite{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 13%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%, transparent)}
+.takeaways{display:grid;gap:12px;counter-reset:t}
+.takeaway{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px;align-items:flex-start}
+.takeaway::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:700;flex-shrink:0;padding-top:2px}
+.todo{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.todo:last-child{border-bottom:none}
+.todo__box{width:17px;height:17px;border:1.5px solid var(--accent);border-radius:5px;flex-shrink:0;margin-top:5px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.speaker{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+.speaker::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sp,var(--accent)),transparent)}
+.speaker:hover{transform:translateY(-5px);border-color:var(--sp,var(--accent));box-shadow:0 18px 40px -22px var(--sp,var(--accent))}
+.speaker__name{font-size:22px;font-weight:800;margin:6px 0 4px}
+.speaker__role{font-family:var(--mono);font-size:12px;color:var(--sp,var(--accent));margin-bottom:14px}
+.speaker__topic{color:var(--text);font-weight:600;margin-bottom:8px}
+.speaker__desc{color:var(--muted);font-size:14px}
+.speaker__go{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--sp,var(--accent))}
+.theme{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.theme h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:10px;align-items:center}
+.theme h3 span{font-family:var(--mono);color:var(--accent);font-size:14px}
+.theme p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.timeline{position:relative;margin-left:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl{position:relative;margin-bottom:20px}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl__time{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.tl__title{font-weight:700;margin:3px 0}
+.tl__desc{color:var(--muted);font-size:14px}
+.footer{margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding:58px 0 40px}.section{padding:46px 0 0}.card{padding:20px 20px}.wrap{padding:0 18px 90px}}
+
+:root{--accent:#c084fc;--accent-2:#e879f9;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar__inner"><span class="topbar__brand">2026·06·13 · 珀斯华人 IT Meetup</span><a href="../index.html">← 返回总览</a></div></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero__eyebrow">产品经理 / 面试达人</div>
+    <h1 class="hero__title">面试是一场说服与博弈：从面试者视角拆解产品岗求职</h1>
+    <p class="hero__sub">金融跨界到 AI 产品经理、自动驾驶产品、系统工程师，11 段实习 + 11 个副业。Mina 把帮 3 位朋友上岸字节、大华、普华永道的实战经验，拆成一套可复制的求职与面试方法论——给即将回国秋招、实习、目标产品岗的人。</p>
+    <div class="hero__meta">
+      <span class="chip">嘉宾 <b>Mina</b></span>
+      <span class="chip">日期 <b>2026-06-13</b></span>
+      <span class="chip">时长 <b>约 61 分钟</b></span>
+      <span class="chip">场次 <b>第三场分享</b></span>
+      <span class="chip">面向 <b>回国秋招 / 实习 · 产品岗</b></span>
+      <span class="chip">来源 <b>Mina.md</b></span>
+    </div>
+  </header>
+  <main>
+
+    <!-- 板块1：演讲全景 -->
+    <section class="section" id="outline">
+      <div class="section__label">OUTLINE · 演讲全景</div>
+      <h2 class="section__title">演讲全景：从心态、行业、简历到面试全链路</h2>
+      <p class="section__intro">Mina 的分享是一条完整的求职链路：先治焦虑（心态），再选行业、写简历、投递，最后把面试拆成「说服与博弈」。下面按子话题逐条展开，每条都附了她现场讲的具体观点、论据与案例。</p>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">01</span>个人背景：金融跨界，11 段实习的「人设」</div>
+        <ul>
+          <li><b>本科金融、UNSW 商科 master</b>，却做成了 AI 产品经理、自动驾驶产品、系统工程师——连她朋友最初都不相信。</li>
+          <li>实习横跨多行业：<b>中信电脑（金融）→ 营销行业 → 初创公司 → 德勤（4 个月）→ 滴滴（3 个月，车载摄像头）→ 蔚来（8 个月，自动驾驶产品）→ 小马 Pony（AI / 自动驾驶）</b>。</li>
+          <li>另外还有 <b>两段金融实习</b>，累计实习经历 <b>两年半以上</b>。</li>
+          <li>拿到过的 offer：<b>百度、亚马逊、小米</b>；秋招拿下<b>领跑（系统工程师）</b>、<b>国企研究院</b>等多个 offer。</li>
+          <li>核心逻辑：在短时间内快速学会一个行业的知识，是她跨界的真正本事，也是她要分享的「诀窍」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">02</span>为什么拒了国企研究院来 UWA：时间 &gt; 工资</div>
+        <ul>
+          <li>国企研究院 offer：<b>月薪 16000，年终奖约 5 个月，给北京户口</b>，待遇很不错——但她拒了。</li>
+          <li>理由：「<b>我的时间是大于这个价值的</b>」。这笔钱买走她一个月，而她一个月能创造更多财富。</li>
+          <li>她把人生看成<b>地位游戏 → 金钱游戏</b>的转换：前两年多在各行业实习累积技能，后两年在 UWA 不断做副业。</li>
+          <li><b>11 个副业每个都赚钱</b>，总收入已超过研究院给的工资；外加<b>投资已做 7 年</b>。</li>
+          <li>领跑系统工程师其实给到 <b>23000，加绩效约 25000</b>，更高——所以拒绝并非因为钱，而是「游戏转换」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">03</span>求职心态：焦虑的源头是想得太多、做得太少</div>
+        <ul>
+          <li>小红书天天发「留学生回国只能跑外卖、清华北大都找不到工作」，求职还没开始就焦虑了。</li>
+          <li>事实并非如此：<b>如果你觉得进不去就会放弃机会；不投这个大厂，成功概率就是零</b>；投了并面试，就有概率成功。</li>
+          <li>求职需要一颗非常平静的内心，不要焦虑。</li>
+          <li>方法：<b>把目标拆解</b>——明确具体去哪个行业、目标岗位是什么，再用大量准备和行动去对冲焦虑。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">04</span>行业选择：主动找到你热爱的行业</div>
+        <ul>
+          <li>来自 UNSW 教授的话：不要每天坐在课堂上，要把理论应用到实践，去不同行业实习，<b>找到自己的终身所爱</b>。</li>
+          <li>UNSW 有「申请休学去实习」的制度，<b>无需任何审批</b>，老师鼓励学生大批这样去找喜欢的行业。</li>
+          <li>不知道喜欢什么？那就<b>多了解行业、买书来看、去不同行业实习</b>，逐步收敛。</li>
+          <li>真热爱会自我驱动：你会主动看行业信息、书籍，去结交行业内的人。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">05</span>蔚来案例：热爱体现在行动，不是喊口号</div>
+        <ul>
+          <li>面蔚来前，她<b>买了两套行业内最新出的自动驾驶书，一本本看</b>；看到第三四本时就接到了蔚来面试（「正常来说我是不会接到的」）。</li>
+          <li>面试官问「<b>今天行业内发生了什么</b>」，她答「<b>百度刚刚发了自动驾驶牌照</b>」——答对。</li>
+          <li>技术问题答不上来时，她当面说「<b>老师您等会儿</b>」，翻开书和笔记找到答案再回答，面试官很满意。</li>
+          <li>终面（线下）三位候选人：<b>北大本科、中科院做过自动驾驶算法的人、Mina</b>。她<b>一晚上做了一份 PPT</b>，直接指出蔚来产品该做哪两个功能、车辆缺陷是什么。</li>
+          <li>她提的两个功能：<b>宠物功能</b>（当时蔚来正在开发但未推出）、<b>雪地 / 防滑模式</b>。</li>
+          <li>她赢的原因：北大本科没做任何准备直接来，中科院的人懂算法但不了解「这个岗位是干什么的」——<b>所以他们都不是这个岗位合适的人</b>。</li>
+          <li>对照案例：有人天天喊「我喜欢 AI」但不沉下心；而真正每天看行业新 paper 的人，<b>整个 Pony 全国只要一个人，就要了他</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">06</span>简历撰写：结构化 + 量化，分个人成果与产品成果</div>
+        <ul>
+          <li>反面教材：有人简历直接写「通过英语四级、有普通话、王者荣耀冠军」——<b>HR 看到直接扔掉</b>。</li>
+          <li>第一行必写清：<b>公司名称、岗位、部门、实习地点、实习时间、负责的产品 / 项目、岗位职责</b>。</li>
+          <li>接着写<b>这段实习里你做了什么产出</b>（产出了哪些文档等）。</li>
+          <li>每段前面<b>用重点标注你的能力</b>，让 HR 和部门一眼看出你的能力。</li>
+          <li>最关键：<b>量化</b>，并分成<b>个人成果</b>与<b>产品成果</b>两类。</li>
+          <li>她的个人成果举例：做了两个功能——<b>把 L4 技术路线复制到 L2.5 上</b>，做出<b>高速通行功能</b>；以及一个<b>旅行功能</b>。这让蔚来给了她 4000 块。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">07</span>简历投递：渠道选对，外企走官网，内推很关键</div>
+        <ul>
+          <li>国内企业：Boss 直聘、实习生平台确实常见。</li>
+          <li><b>外企（亚马逊、谷歌、德勤、四大）坚决不要走这些渠道，强烈推荐投公司官网</b>——她德勤就是直接投官网进的。</li>
+          <li>朋友想花 <b>5 万块/月买德勤实习</b>，她劝住：「你不用，你投就行了。」</li>
+          <li>朋友自己投没投中，她<b>直接跑到合伙人（CMAN）办公室把人说服</b>，帮他内推进去；朋友秋招最终上岸<b>普华永道（四大之一）</b>。</li>
+          <li>原则：<b>一定要多投</b>，但要选准目标行业；简历要按目标行业 / 岗位定制——投互联网、AI、车企，简历各不相同。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">08</span>面试 = 说服与博弈：给面试官提供情绪价值</div>
+        <ul>
+          <li>面试本质：<b>不断告诉面试官「为什么要录取你」</b>，并给面试官<b>提供情绪价值</b>。</li>
+          <li>字节某面试官属「教导型」：会不断打压你、教你怎么做更好。应对——<b>摆出学生姿态</b>：「听懂了」「真的学到了很多」「很荣幸能……」。</li>
+          <li>晚上面试遇到疲惫的女面试官、没什么可聊时，可以<b>扯点有的没的</b>：工作累不累、北京有什么好吃的，照顾对方的面试体验。</li>
+          <li>核心认知：<b>面试是双方的事，你要考虑面试官的面试体验</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">09</span>信息收集：HR、白皮书、脉脈一个都不能少</div>
+        <ul>
+          <li>面试前多方收集信息：<b>从 HR 那里套话</b>，了解岗位具体干什么、面试官大概喜欢什么样的人。</li>
+          <li>外部信息：技术文档、产品信息等。她面研究院前<b>把 30 多页白皮书从头到尾看了一遍</b>，第二天「拽一拽」，面试官夸她「学习能力好强」——其实是临时抱佛脚。</li>
+          <li><b>脉脈极其重要</b>：可以直接找到目标部门的人嘮嗑。面 Pony 前她<b>直接找到面试官的朋友帮她培训面试</b>（当时她不太懂端到端），而这位朋友最初也是在脉脈上认识的。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">10</span>高压问题：重新制定标准，把对方的标准推翻</div>
+        <ul>
+          <li>常被问「<b>你一个学金融 / 学商科的，来面什么自动驾驶 / 系统工程师？</b>」</li>
+          <li>应对——<b>重新制定标准</b>：自动驾驶需要的是多领域人才 + 相关行业经验；我虽金融出身，但<b>跨领域、各行业都做过</b>；我的职业目标是成为<b>既懂技术又懂业务的 T 型人才</b>。</li>
+          <li>本质：他既然能面你，就是故意问这些看你能不能说服他——你要把他的标准推翻。</li>
+          <li>进阶：学一点<b>商业谈判</b>，去找到双方共同的利益点。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">11</span>分轮博弈：一面、二面、三面的利益点都不同</div>
+        <ul>
+          <li><b>一面（你的 mentor）</b>：关心你<b>能不能干活、性格怎么样、能不能处成朋友</b>，因为要和你搭配工作。蔚来 mentor 学哲学出身，她从哲学聊到金融，<b>面了三个多小时、面到晚上 10 点</b>。</li>
+          <li><b>二面（秋招一般是同事）</b>：扎心事实——小米管理层朋友说，<b>他其实不太想找特别聪明、能力特别强的人</b>，怕对方一直往上升、盖过自己，存在职场竞争关系。</li>
+          <li><b>三面（产品总监）</b>：要<b>装得乖一点、服从性好一点、单纯一点</b>，他说啥你听就好。</li>
+          <li>贯穿全程：<b>自信从容地聊天，不要害怕面试官</b>，不要觉得自己低人一等，要像朋友一样聊，面试也是互相学习的过程。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">12</span>不会的问题：永远不说「不会」，给出解题思路</div>
+        <ul>
+          <li>遇到不知道的问题，<b>不要说「我不会 / 不知道」</b>，而要<b>把分析思路讲出来</b>。</li>
+          <li>认知：很多问题没有标准答案，你只需要知道<b>面试官心里大概想要什么样的答案</b>，给他一个解决方案即可。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">13</span>从业者访谈：各家面试官真实的筛选标准</div>
+        <ul>
+          <li>演讲前她特意 interview 了多位国内产品从业者，整理出他们的筛选偏好（蔚来 mentor 当晚在欧洲开发布会，资料稍后补发）。</li>
+          <li><b>筛简历最看什么</b>：相关经验、实习经历、学历等。</li>
+          <li><b>优秀 vs 普通候选人的最大区别</b>：自信从容、能自己把握面试节奏；压力面下能清晰守住主线思路，心里不受太大波动。某面试官的「金标准」是<b>简历 + 沟通表达逻辑 + 思考问题的方式</b>。</li>
+          <li><b>腾讯</b>：面试比较抽象，从不看一个人学习怎么样，更看<b>情商、够不够「社会」</b>；也看「能否打破常规做新事」「人靠不靠谱、可不可信任」。</li>
+          <li><b>巨声智能</b>（被她评为回答最好）：看<b>沟通能力、解决问题能力、主动思考</b>——「我需要一个战友」，更想和同事 / 实习生成为朋友。</li>
+          <li><b>Pony</b>：是否对工作有发自内心的热情，以及对岗位的预期。</li>
+          <li><b>学历并非最优却拿到岗位的人很常见</b>：重要的是对行业的热爱、清楚自己的优势劣势、主动思考、能解决问题。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">14</span>热爱碾压学历：网易遊戲与谷歌的双非案例</div>
+        <ul>
+          <li><b>网易案例</b>：一个双非本科、学校「特别垃圾」、连 master 都不是的人，因为<b>极度热爱遊戲</b>——中国哪款遊戲、设计、缺陷该怎么改全知道——最终进了网易，产品团队说「真的是挖到人才了」。</li>
+          <li><b>谷歌案例</b>：另一个双非的人先进咨询公司，再进上海谷歌，现在在<b>美国谷歌</b>，尽管只有本科学历。</li>
+          <li>对应届 / 转行者，面试官最想看到：<b>对行业的向往和朝气、知道自己想要什么和擅长什么、能主动沟通解决问题</b>。</li>
+          <li>加分项：<b>主动提出自己的想法</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">15</span>自我介绍埋「坑」：你要带着面试官走</div>
+        <ul>
+          <li>自我介绍控制在 <b>1～1.5 分钟最好</b>，<b>千万不要念稿子</b>。</li>
+          <li>技巧：把项目<b>只说一半</b>，留下「坑」——面试官一定会追问后半部分，相当于你给他埋了个坑。</li>
+          <li>效果：他追问、你再往下说，他会觉得你对项目很了解、表达能力强、不墨迹，体验感也好。</li>
+          <li>原则：<b>不能让面试官带着你走，你要带着面试官走</b>；答完一个还可以继续埋下一个坑。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">16</span>真诚不说谎：HR 和面试官都懂心理学</div>
+        <ul>
+          <li>面试官最讨厌的两件事之一就是<b>没做过却硬编</b>。</li>
+          <li>她在 UQ 认识的 HR 专业同学<b>必修心理学</b>；很多面试官也懂心理学，<b>能通过微表情和眼神看出你在编</b>。</li>
+          <li>理论上可以训练自己盯着眼睛、不露微表情骗过他们，<b>但「做没做过」在你讲述时真的有区别</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">17</span>面试准备七个维度（产品岗）</div>
+        <ul>
+          <li><b>① 行业分析　② 公司梳理　③ 产品深度分析　④ 竞品对比分析　⑤ 技术文档严密　⑥ 用户洞察分析　⑦ 不足与发展建议</b>。</li>
+          <li>产品深度分析：要知道这家公司有什么产品、什么业务线。</li>
+          <li>竞品对比：可以去 <b>B 站看竞品实测视频</b>。蔚来定位高端，竞争对手是<b>小鹏</b>（小鹏定位约 20 万、面向刚入职场青年）；蔚来卖给较高端人群，<b>理想卖给多孩家庭</b>。</li>
+          <li>Pony 与百度、Polo 的区别：<b>一个重算法、一个重硬件</b>，各有优势，Pony 算法做得也还行。</li>
+          <li>技术文档：哪怕只面产品，也会被问技术问题；如果是技术岗，则会被问业务问题。</li>
+          <li>用户洞察 + 不足建议：通过「用户用得怎么样」就能发现产品缺陷，<b>这部分一定要敢说</b>，她每次都说。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">18</span>关系构建：内推 + 信息收集的双重红利</div>
+        <ul>
+          <li>关系是<b>人生的必修课</b>：哪怕靠父母进了职场，也仍要在组织内构建关系。</li>
+          <li><b>新建立的关系往往比父母多年前的旧关系更牢固</b>；父母帮不上忙，你也能靠自己构建关系找到工作。</li>
+          <li><b>内推红利</b>：她把朋友内推进德勤，朋友把她内推进彭涟渊（领跑）。</li>
+          <li>面 Pony 时内部人嫌她学历太低（研发都是清华姚班），但她和那位 mentor <b>做了四年朋友</b>，最终被内推进去。</li>
+          <li><b>信息红利</b>：入职蔚来时她用脉脈建了个群，里面有百度、滴滴、理想、小鹏、Momenta 等同行业不同公司的产品，用来收集情报。</li>
+          <li>她每天通过脉脈和不同部门实习生、研发正式员工闲扯，掌握他们在做什么，汇报给 mentor，mentor 惊讶「你怎么什么都知道」。</li>
+          <li>她收集到的情报例子：<b>地平线老板跑到何小鹏办公室推销芯片，被拒了三四次还在跑；何小鹏想用英伟达但太贵，发话「谁搞定芯片我请他吃饭」</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">19</span>薪资与 Offer 问题的回答技巧</div>
+        <ul>
+          <li><b>「还有没有其他 offer？」</b>——坦诚说「确实收到了很多 offer，但都在考虑当中」。</li>
+          <li><b>「期望薪资多少？」</b>——说「应届生不需要太看重薪资，而是看重公司是否有很好的成长环境」。内心 OS：管他的，先拿到 offer 再说。</li>
+          <li>特例：如果有家公司特别想去、但它给得低于你的 expectation，就尽量往高了谈（A 高一点）。</li>
+          <li>她的择业框架：从<b>地位游戏</b>（加入组织打拼）切换到<b>金钱游戏</b>（做副业变现），在副业里能找到更多快乐——因为「我的热情通常只会持续一段时间」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">20</span>最后 10 分钟反问环节：把自己变成答案</div>
+        <ul>
+          <li>结尾通常给你 5～10 分钟反问，<b>面试官也在借此洞察你</b>。</li>
+          <li>少问「伪中心」问题（福利之类），<b>把重点放在公司目前的状况、痛点</b>。</li>
+          <li>技巧：很有技巧地把你的经验对接到对方痛点上，<b>让你自己成为这个问题的答案</b>。</li>
+          <li>她自己常问：「公司是否有培养环境让我快速学习 HDMAP / 视觉这些我不太了解的东西？」——保持好奇与学习态度，同时<b>打消面试官的担忧</b>。</li>
+          <li>认知：面试<b>印象最深刻的就是最后 10 分钟</b>；但前面也会看——小米干了 7 年的高级产品经理说，条件差不多时<b>更看重一个人分析问题的思路</b>。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">21</span>频繁换工作怎么解释 + 11 个副业</div>
+        <ul>
+          <li><b>换工作经历的解释</b>：突出不同经历之间的<b>相关性</b>与学习成长点；滴滴是车载项目、大众是车的项目——「都跟车有关」，于是有了连贯的故事线。</li>
+          <li><b>完全不相关的经历不要写进简历</b>，避免面试官质疑稳定性。</li>
+          <li><b>11 个副业</b>：第一个副业是<b>古书修复与高价转卖</b>（5 块淘来的旧书，孔网能卖 300~500 一本，那时在国内月入约 4000~5000）；来澳后做<b>古董珠宝、租房申请、留学申请、跑腿、中国到澳洲的线上代售</b>等。</li>
+          <li>她妈说她「天天就是淘破烂的」；她的乐趣在于<b>发现需求就马上去做、马上跑动变现</b>。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块2：核心知识点 -->
+    <section class="section" id="knowledge">
+      <div class="section__label">KNOWLEDGE · 核心知识点</div>
+      <h2 class="section__title">核心知识点：可直接套用的方法、判断与数字</h2>
+      <p class="section__intro">把演讲里的方法论、判断标准、平台工具与硬核数字抽成一组速查清单。</p>
+
+      <div class="grid2">
+        <div class="theme"><h3><span>#01</span>目标拆解法</h3><p>焦虑 = 想太多做太少。把「进大厂」拆成「具体行业 + 目标岗位 + 大量准备 + 投递行动」。不投，成功率就是 0。</p></div>
+        <div class="theme"><h3><span>#02</span>说服与博弈模型</h3><p>面试不是被审，而是双向说服。核心动作：不断回答「为什么录取你」+ 提供情绪价值 + 照顾面试官体验。</p></div>
+        <div class="theme"><h3><span>#03</span>分轮利益点</h3><p>一面 mentor 看「能干活 + 处得来」；二面同事可能防你太强；三面总监看服从性。每轮投其所好。</p></div>
+        <div class="theme"><h3><span>#04</span>重新制定标准</h3><p>面对「你凭什么」的高压问题，不辩解而是推翻对方标准：用 T 型人才 / 多领域经验重新定义岗位需求。</p></div>
+        <div class="theme"><h3><span>#05</span>埋坑式自我介绍</h3><p>1～1.5 分钟、不念稿，项目只讲一半，诱导面试官追问，主动牵引节奏——你带着他走。</p></div>
+        <div class="theme"><h3><span>#06</span>简历四件套 + 量化</h3><p>公司/岗位/部门/时间/产品/职责齐全，每段标能力关键词，结果分「个人成果」与「产品成果」并量化。</p></div>
+        <div class="theme"><h3><span>#07</span>渠道分流</h3><p>国内可用 Boss 直聘；外企（四大、亚马逊、谷歌）坚决走官网；内推贯穿始终、价值极高。</p></div>
+        <div class="theme"><h3><span>#08</span>七维度备战</h3><p>行业 / 公司 / 产品 / 竞品 / 技术文档 / 用户洞察 / 不足建议，缺一不可，敢说不足。</p></div>
+        <div class="theme"><h3><span>#09</span>关系网双红利</h3><p>关系带来「内推」与「信息」。脉脈建群跨公司收集情报，每天闲扯也是工作。</p></div>
+        <div class="theme"><h3><span>#10</span>真诚优先</h3><p>HR 必修心理学，微表情能识破编造。做没做过，讲述时有本质区别。</p></div>
+      </div>
+
+      <div class="tags">
+        <span class="tag">脉脈</span>
+        <span class="tag">Boss直聘</span>
+        <span class="tag">官网投递</span>
+        <span class="tag">内推</span>
+        <span class="tag">B站竞品实测</span>
+        <span class="tag">白皮书</span>
+        <span class="tag">PPT 提案</span>
+        <span class="tag">T型人才</span>
+        <span class="tag">HDMAP</span>
+        <span class="tag">端到端</span>
+        <span class="tag">L4→L2.5</span>
+        <span class="tag">情绪价值</span>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">★</span>硬核数字与事实清单</div>
+        <ul>
+          <li><b>11 段实习</b>（含 2 段金融）、累计 <b>2.5 年+</b>；<b>11 个副业</b>，每个都赚钱；<b>投资 7 年</b>。</li>
+          <li>蔚来实习 <b>8 个月</b>、滴滴 <b>3 个月</b>、德勤 <b>4 个月</b>；初创公司产品做了 <b>约两周多</b>就走、营销做了 <b>一个多月</b>就腻了。</li>
+          <li>拒掉的国企研究院：月薪 <b>16000</b> + 年终约 <b>5 个月</b> + 北京户口；领跑系统工程师 <b>23000</b>（加绩效约 <b>25000</b>）。</li>
+          <li>蔚来个人成果获奖 <b>4000 块</b>；古书副业国内月入约 <b>4000~5000</b>；旧书 <b>5 块</b>淘入、孔网 <b>300~500</b> 卖出。</li>
+          <li>带教 / 辅导战绩：朋友上岸 <b>字节产品</b>、<b>大华产品</b>、<b>普华永道</b>，另有同学拿到产品实习。</li>
+          <li>蔚来终面三选一胜出（对手：北大本科 + 中科院算法）；面 Pony 与 mentor <b>做了四年朋友</b>才内推进去。</li>
+          <li>自己拿到过的 offer：百度、亚马逊、小米、领跑、国企研究院。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块3：PPT 重现 -->
+    <section class="section" id="slides">
+      <div class="section__label">SLIDES · 幻灯片重现（内容重现）</div>
+      <h2 class="section__title">PPT 重现：幻灯片级别的结构化要点</h2>
+      <p class="section__intro">以下为根据演讲内容合理重建的「幻灯片」结构，每张对应一个核心论点，<b>非原始 PPT，仅为内容重现</b>。</p>
+      <div class="slidegrid">
+        <div class="slide"><div class="slide__num">SLIDE 01</div><div class="slide__title">先治焦虑</div><div class="slide__body">小红书制造焦虑 ≠ 现实。<b>不投，成功率就是 0</b>。求职需要平静的内心，把目标拆解成行业 + 岗位 + 行动。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 02</div><div class="slide__title">我的跨界人设</div><div class="slide__body">金融本科 + 商科 master，做成 AI 产品 / 自动驾驶 / 系统工程师。<b>11 段实习、横跨金融到 AI</b>，诀窍是快速学会一个行业。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 03</div><div class="slide__title">时间 &gt; 工资</div><div class="slide__body">拒了月薪 16k + 北京户口的研究院。<b>地位游戏 → 金钱游戏</b>：11 个副业收入已超过那份工资。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 04</div><div class="slide__title">找到你热爱的行业</div><div class="slide__body">UNSW 教授：去实践、去实习、找到终身所爱。不知道喜欢什么？<b>多看书、多实习</b>去收敛。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 05</div><div class="slide__title">热爱体现在行动</div><div class="slide__body">面蔚来前读两套自动驾驶书；终面<b>一晚做 PPT</b> 提宠物功能 + 雪地模式。喊口号没用，行动才看得出。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 06</div><div class="slide__title">如何写简历</div><div class="slide__body">四件套（公司/岗位/部门/时间/产品/职责）+ 能力关键词 + <b>量化</b>，分个人成果与产品成果。「英语四级、王者冠军」直接扔。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 07</div><div class="slide__title">投递渠道</div><div class="slide__body">国内 Boss 直聘；<b>外企坚决走官网</b>。不必花 5 万买实习。内推贯穿始终——必要时直闯合伙人办公室。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 08</div><div class="slide__title">面试 = 说服与博弈</div><div class="slide__body">不断回答「为什么录取你」+ <b>提供情绪价值</b> + 照顾面试官体验（教导型当学生、疲惫者陪聊天）。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 09</div><div class="slide__title">信息收集三件套</div><div class="slide__body"><b>HR 套话 + 白皮书 / 技术文档 + 脉脈</b>。30 页白皮书看完=「学习能力强」；脉脈直接找面试官的朋友培训。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 10</div><div class="slide__title">分轮利益点</div><div class="slide__body">一面 mentor 看处不处得来；二面同事可能防你太强；三面总监看服从性。<b>自信从容，不低人一等</b>。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 11</div><div class="slide__title">不会就给思路</div><div class="slide__body">永远不说「我不会」。把<b>分析思路</b>讲出来；多数题没标准答案，给解决方案即可。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 12</div><div class="slide__title">埋坑式自我介绍</div><div class="slide__body">1～1.5 分钟、不念稿，<b>项目只讲一半</b>诱导追问。你带着面试官走，可连续埋坑。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 13</div><div class="slide__title">面试准备七维度</div><div class="slide__body">行业 / 公司 / 产品 / <b>竞品</b> / 技术文档 / 用户洞察 / 不足建议。竞品去 B 站看实测，敢说不足。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 14</div><div class="slide__title">薪资 &amp; Offer 回答</div><div class="slide__body">「收到很多 offer 但都在考虑」；「应届生重成长环境而非薪资」。特想去且给低，就尽量谈高。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 15</div><div class="slide__title">最后 10 分钟</div><div class="slide__body">反问聚焦公司痛点，<b>把自己变成那个问题的答案</b>，打消面试官担忧。印象最深就是这 10 分钟。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 16</div><div class="slide__title">关系构建</div><div class="slide__body">内推 + 信息双红利。脉脈建跨公司群收集情报，每天闲扯也是工作。新关系往往比旧关系牢固。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 17</div><div class="slide__title">真诚不说谎</div><div class="slide__body">HR / 面试官懂心理学，微表情识破编造。做没做过，讲述时有本质区别。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 18</div><div class="slide__title">总结：跨领域学习</div><div class="slide__body">保持好奇、勇敢做想做的事。<b>因为难，所以有价值</b>（PR、求职皆然）。持续突破、跨领域学习是未来方向。</div></div>
+      </div>
+    </section>
+
+    <!-- 板块4：金句 -->
+    <section class="section" id="quotes">
+      <div class="section__label">QUOTES · 金句</div>
+      <h2 class="section__title">现场金句（逐字引用 · 繁体原文）</h2>
+      <p class="section__intro">以下为转录原文逐字摘录，保留繁体，并标注时间戳。</p>
+
+      <blockquote class="quote">如果你不投這個大廠，那你成功的概率就是零。但是如果你投了的話，那你投了並面試的話，那就是有概率去進行成功的。<cite>00:02:50 — 求职心态</cite></blockquote>
+
+      <blockquote class="quote">焦慮的源頭就是想的太多做的太少了。<cite>00:03:13 — 目标拆解</cite></blockquote>
+
+      <blockquote class="quote">熱愛不是喊口號，就是行動上了能看出來。<cite>00:12:01 — 行业热爱</cite></blockquote>
+
+      <blockquote class="quote">其實面試它就是一場說服與博弈……你需要不斷的去告訴面試官，就是爲什麼要錄取你。<cite>00:16:17 — 面试本质</cite></blockquote>
+
+      <blockquote class="quote">面試就是你不能是說面試官帶着你走，你要帶着面試官去走。<cite>00:32:37 — 自我介绍埋坑</cite></blockquote>
+
+      <blockquote class="quote">就比如說求職，比如說拿澳洲PR，它就是因爲你難，所以它纔有價值。<cite>00:40:37 — 收尾总结</cite></blockquote>
+
+      <blockquote class="quote">如果你想到一個事情，你就發現了這個需求，你馬上去做，馬上跑動變現，就是真的挺有意思的。<cite>00:51:31 — 副业心法</cite></blockquote>
+
+      <blockquote class="quote">我的時間是大於這個價值的，就是它用這個錢買了我一個月的時間，但是我一個月時間是可以創造更多的財富的。<cite>00:05:49 — 拒 offer 的理由</cite></blockquote>
+    </section>
+
+    <!-- 板块5：takeaways -->
+    <section class="section" id="takeaways">
+      <div class="section__label">TAKEAWAYS · 关键结论</div>
+      <h2 class="section__title">可执行的关键 Takeaways</h2>
+      <div class="takeaways">
+        <div class="takeaway">别被小红书制造的焦虑绑架。把目标拆成「行业 + 岗位 + 准备 + 投递」，多投、敢投——不投递，成功率永远是 0。</div>
+        <div class="takeaway">用行动证明热爱：面试前读两套行业书、看竞品实测、一晚做出一份针对性 PPT。准备到位本身就是最强的筛选差异。</div>
+        <div class="takeaway">简历写成「四件套 + 能力关键词 + 量化结果」，区分个人成果与产品成果；按目标行业/岗位定制，互联网、AI、车企各写一版。</div>
+        <div class="takeaway">外企坚决走官网，不要花钱买实习；内推价值极高，必要时主动找人、甚至直闯合伙人办公室。</div>
+        <div class="takeaway">把面试当说服与博弈：识别一面/二面/三面不同的利益点，提供情绪价值，自信从容、不低人一等。</div>
+        <div class="takeaway">遇到高压质疑就「重新制定标准」推翻对方框架；遇到不会的题给出分析思路，永远不说「我不会」。</div>
+        <div class="takeaway">自我介绍 1～1.5 分钟、不念稿、项目只讲一半埋坑，主动牵引节奏，你带着面试官走。</div>
+        <div class="takeaway">把最后 10 分钟反问环节用满：聚焦公司痛点，把自己变成那个问题的答案，顺势打消面试官的所有担忧。</div>
+        <div class="takeaway">用脉脈/HR/白皮书做足信息收集，并在组织内持续构建关系——内推与情报是职业发展的复利。</div>
+        <div class="takeaway">保持真诚，别编造经历；HR 与面试官懂心理学，做没做过在讲述时藏不住。难的事才有价值，持续跨领域学习。</div>
+      </div>
+    </section>
+
+    <!-- 板块6：待办 -->
+    <section class="section" id="todo">
+      <div class="section__label">TODO · 待办事项</div>
+      <h2 class="section__title">分享延伸出的待办</h2>
+      <p class="section__intro">整理自纪要 Todo 与现场承诺，分嘉宾与参会成员两类。</p>
+      <div class="card">
+        <div class="card__title"><span class="idx">Mina</span>嘉宾待跟进</div>
+        <div class="todo"><div class="todo__box"></div><div>分享蔚来 mentor 的面试筛选标准详细内容（mentor 当晚在欧洲开发布会，资料稍后补发给在场即将回国的人），时间待定。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>提供更完整的面试问答技巧及案例，时间待定。</div></div>
+      </div>
+      <div class="card">
+        <div class="card__title"><span class="idx">参会者</span>行动清单</div>
+        <div class="todo"><div class="todo__box"></div><div>根据分享内容优化个人简历，针对目标行业定制（含量化成果、个人/产品成果分栏），持续进行。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>利用脉脈等平台积极建立行业内关系、收集面试与岗位信息，持续进行。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>准备面试时模拟 1～1.5 分钟自我介绍并设置话题「坑」，提升表达与节奏掌控，持续进行。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>面试前按七个维度做好行业与公司产品的深入调研（含 B 站竞品实测），准备反问问题，持续进行。</div></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer"><span>2026-06-13 珀斯华人 IT Meetup · Mina 场</span><span>内容整理自现场转录 · PPT 部分为内容重现</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jsen · 分享 | 2026-06-13 珀斯华人 IT Meetup</title>
+<style>
+:root{
+  --accent:#ff9f1c; --accent-2:#ff6b35;
+  --bg:#0b0e14; --bg-2:#0f131c; --surface:#151a24; --surface-2:#1b212d;
+  --border:#252c3a; --text:#e8ecf3; --muted:#9aa6b8; --faint:#6b7689;
+  --radius:16px;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 760px at 82% -12%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%), var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 120px}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%, transparent);border-bottom:1px solid var(--border)}
+.topbar__inner{max-width:940px;margin:0 auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar__brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text)}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s}
+.topbar a:hover{color:var(--accent)}
+.hero{padding:84px 0 52px;border-bottom:1px solid var(--border)}
+.hero__eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero__eyebrow::before{content:"";width:30px;height:2px;background:var(--accent)}
+.hero__title{font-size:clamp(34px,6.2vw,62px);line-height:1.06;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.hero__sub{font-size:clamp(16px,2.3vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+.section{padding:58px 0 0}
+.section__label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.section__title{font-size:clamp(23px,3.4vw,32px);font-weight:780;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.section__title::before{content:"";width:9px;height:26px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));flex-shrink:0}
+.section__intro{color:var(--muted);margin:0 0 26px;max-width:740px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.card__title{font-size:18px;font-weight:720;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;color:#fff}
+.card__title .idx{font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--text)}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+.card li b{color:#fff;font-weight:650}
+.slidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.slide{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;min-height:150px;display:flex;flex-direction:column}
+.slide__num{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide__title{font-weight:720;font-size:16px;margin:12px 0 9px;color:var(--accent);line-height:1.35}
+.slide__body{font-size:13.5px;color:var(--muted);line-height:1.62}
+.slide__body b{color:var(--text)}
+.quote{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%, var(--surface));border-radius:0 12px 12px 0;padding:20px 24px;margin:16px 0;font-size:17.5px;line-height:1.72;color:#f3f5f9}
+.quote cite{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 13%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%, transparent)}
+.takeaways{display:grid;gap:12px;counter-reset:t}
+.takeaway{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px;align-items:flex-start}
+.takeaway::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:700;flex-shrink:0;padding-top:2px}
+.todo{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.todo:last-child{border-bottom:none}
+.todo__box{width:17px;height:17px;border:1.5px solid var(--accent);border-radius:5px;flex-shrink:0;margin-top:5px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.speaker{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+.speaker::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sp,var(--accent)),transparent)}
+.speaker:hover{transform:translateY(-5px);border-color:var(--sp,var(--accent));box-shadow:0 18px 40px -22px var(--sp,var(--accent))}
+.speaker__name{font-size:22px;font-weight:800;margin:6px 0 4px}
+.speaker__role{font-family:var(--mono);font-size:12px;color:var(--sp,var(--accent));margin-bottom:14px}
+.speaker__topic{color:var(--text);font-weight:600;margin-bottom:8px}
+.speaker__desc{color:var(--muted);font-size:14px}
+.speaker__go{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--sp,var(--accent))}
+.theme{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.theme h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:10px;align-items:center}
+.theme h3 span{font-family:var(--mono);color:var(--accent);font-size:14px}
+.theme p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.timeline{position:relative;margin-left:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl{position:relative;margin-bottom:20px}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl__time{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.tl__title{font-weight:700;margin:3px 0}
+.tl__desc{color:var(--muted);font-size:14px}
+.footer{margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding:58px 0 40px}.section{padding:46px 0 0}.card{padding:20px 20px}.wrap{padding:0 18px 90px}}
+
+:root{--accent:#38bdf8;--accent-2:#22d3ee;}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar__inner"><span class="topbar__brand">2026·06·13 · 珀斯华人 IT Meetup</span><a href="../index.html">← 返回总览</a></div></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero__eyebrow">AI 技术布道者</div>
+    <h1 class="hero__title">工作与生活中的 AI：从消费者到创造者</h1>
+    <p class="hero__sub">AI 正把人类的注意力从「消费」转向「创造」。一场从 LLM 演进、Agent 架构、Claude 实战指令到多模态零代码创作的全景分享。</p>
+    <div class="hero__meta">
+      <span class="chip">嘉宾 <b>Jsen</b></span>
+      <span class="chip">身份 <b>Full Stack Engineer @ Indigo（澳洲）</b></span>
+      <span class="chip">日期 <b>2026-06-13</b></span>
+      <span class="chip">开始 <b>16:39</b></span>
+      <span class="chip">时长 <b>约 30 分钟（1839s）</b></span>
+      <span class="chip">来源 <b>现场逐字转录 Jason.md</b></span>
+    </div>
+  </header>
+  <main>
+
+    <!-- 板块0：演讲全景时间线 -->
+    <section class="section">
+      <div class="section__label">Overview</div>
+      <h2 class="section__title">演讲全景</h2>
+      <p class="section__intro">Jsen 以「AI 把人从消费者变成创造者」为主线，从软件开发 60 年的演进讲起，拆解 Agent 四大支柱，逐条评级 Claude 实战指令，再用零代码多模态创作收束到对人类创意与价值的反思。</p>
+      <div class="timeline">
+        <div class="tl"><div class="tl__time">00:00 — 主题</div><div class="tl__title">从消费到创造</div><div class="tl__desc">过去几十年软件优化的是「抢夺你的注意力」，未来十年是「你用它的多模态、agentics、skills 去创造什么」。</div></div>
+        <div class="tl"><div class="tl__time">00:55 — 演进</div><div class="tl__title">软件开发 60 年演进史</div><div class="tl__desc">手写代码 → Machine Learning → Deep Learning（视觉/语音突破）→ LLM（NLP 推理）→ 能调用外部工具的 Agent 系统。</div></div>
+        <div class="tl"><div class="tl__time">02:55 — 架构</div><div class="tl__title">Agent 四大核心支柱</div><div class="tl__desc">上下文 Context、记忆 Memory、MCP、Skill —— 四者协同扩展 AI 能力。</div></div>
+        <div class="tl"><div class="tl__time">05:08 — 整合</div><div class="tl__title">MCP 连接外部世界</div><div class="tl__desc">数据库、Figma、Slack/Discord/Telegram、Jira、Google Drive，实现工作流自动化。</div></div>
+        <div class="tl"><div class="tl__time">09:33 — 理念</div><div class="tl__title">Claude 命名美学 & AI 是现代编译器</div><div class="tl__desc">Anthropic 的诗意命名 vs OpenAI 的工具化命名；自然语言成为软件的新编译器。</div></div>
+        <div class="tl"><div class="tl__time">10:58 — 实战</div><div class="tl__title">Claude 指令 S-Rank 到 D-Rank 分级</div><div class="tl__desc">Status Line、Routine、Go、Sub-Agent、Context、Auto Memory、Remote Control、Rerun、Ultra Plan、Insight。</div></div>
+        <div class="tl"><div class="tl__time">18:18 — 创作</div><div class="tl__title">超越代码：多模态零代码创作</div><div class="tl__desc">ComfyUI + Claude + LoRA 一晚生成 100 张图；零代码做出股市摘要视频（QwenTTS 配音）。</div></div>
+        <div class="tl"><div class="tl__time">21:23 — 反思</div><div class="tl__title">AI、创意与人类价值</div><div class="tl__desc">毕加索、图灵奖、诺奖名言；保持批判、主动塑造未来；三大核心问题。</div></div>
+        <div class="tl"><div class="tl__time">26:11 — 问答</div><div class="tl__title">Q&A + 收尾</div><div class="tl__desc">信息源、受限地区使用 Claude、为何偏好 Claude；清理场地 + 晚餐聚会邀约。</div></div>
+      </div>
+    </section>
+
+    <!-- 板块1：内容大纲/各子话题 -->
+    <section class="section">
+      <div class="section__label">Outline</div>
+      <h2 class="section__title">内容大纲：逐题展开</h2>
+      <p class="section__intro">演讲的每一个子话题都附有具体观点、论据与实例。</p>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">01</span> 主线：AI 把人从消费者变成创造者</div>
+        <ul>
+          <li>核心命题：<b>AI is shifting human attention from consumption to creation</b>。</li>
+          <li>论据：过去几十年的软件都在为「抢夺你的注意力」做优化（consumption）；下一个十年的重点是「你用它的能力去创造什么」。</li>
+          <li>未来的杠杆是四类能力：<b>modalities（多模态）、agentics（代理化）、skills（技能）、compounds（复利叠加）</b>。</li>
+          <li>Jsen 的自我定位：澳洲 Indigo 的 Full Stack Engineer，分享的是工作与个人生活中使用 AI 的 small tips（小技巧），而非纯理论。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">02</span> 软件开发 60 年演进：AI 成为「有多感官的大脑」</div>
+        <ul>
+          <li><b>1960 年代</b>：手写代码，把每个过程写得很明确的逻辑。</li>
+          <li><b>本世纪初</b>：Machine Learning 涌现，从数据中学习模式。</li>
+          <li><b>Deep Learning</b>：带来视觉、语音，是一个非常大的突破。</li>
+          <li><b>LLM</b>：具备 NLP 语言推理能力，进而能调用外部工具，构成整套 Agent 系统，自动执行每日任务、替代部分流程。</li>
+          <li>核心比喻：<b>LLM 是一个「大脑」</b>，并外接多种「感知」——文本（NLP）、图像生成（Stable Diffusion）、语音（TTS）、视觉/视频，以及 Coding Agent。</li>
+          <li>点名的模型/产品：Stable Diffusion、TTS、视频生成的 Sora / Runway（及更新的视频模型）、Coding Agent 如 Claude Code、Codex、Gemini。</li>
+          <li>关键判断：AI 不再局限于「在终端或某个 App 里帮你生成代码」，而是通过外部信息<b>获得感知世界的能力</b>——有视觉、能用 ASR 听懂你说话并转文字理解、还能反过来合成新语音。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">03</span> Agent 四大核心支柱</div>
+        <ul>
+          <li><b>上下文 Context</b>：在与模型对话中保留、理解你的意图（你到底想做什么）。"Everything the model can say in one conversation" —— 局限在当前 session 内。</li>
+          <li><b>记忆 Memory</b>：挂在某个 Agent 下的持久化存储，即使删掉 conversation 仍保留；会记住你的使用习惯与约束，如 test-driven design、behavior-driven design。</li>
+          <li><b>MCP</b>：模型与外部工具/第三方系统交互的协议——约定一个 JSON 传输格式，模型输出该 JSON，即可拿到对应返回结果。</li>
+          <li><b>Skill</b>：写在本地的轻量临时脚本（多为 markdown），用<b>渐进式披露（progressive disclosure）</b>消耗更少 input token；"从我的感官上来讲，Skill 是一种比较轻量的 MCP"。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">04</span> Skill 的结构与机制</div>
+        <ul>
+          <li>本地执行的轻量脚本，通常以 markdown 文件编写，含三部分：<b>name、description、example（使用案例）</b>。</li>
+          <li>加载逻辑：只有 name + description 会先进入模型 input token 上下文；<b>仅当模型决定需要调用时</b>，才去读取该 markdown 里的详细使用案例。</li>
+          <li>收益：用很轻的输入 token 换取「强大而完整」的功能，不像 MCP 那样长期占满上下文。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">05</span> MCP 整合外部工具 → 工作流自动化</div>
+        <ul>
+          <li><b>数据库</b>：直接连接读写。</li>
+          <li><b>Figma</b>：写代码前先做好 UI/UX design，或在更新代码的同时双向 update 设计稿。</li>
+          <li><b>即时通讯</b>：Slack、Discord、Telegram。</li>
+          <li><b>Jira（Atlassian）</b>：自动创建任务 → 发现任务 → 完成任务 → 在 dashboard 输出月度任务报告。</li>
+          <li><b>Google Drive / 邮箱</b>：把「发营销邮件、回复用户邮件」这类麻烦事委派出去。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">06</span> AI 自主运行系统的愿景</div>
+        <ul>
+          <li>现状批评：很多应用只是「把 AI 功能加进去」，并没有从底层重构逻辑。</li>
+          <li>设问：未来五年能否出现一个让 AI 真正<b>自主运行的系统</b>——不再是手机系统 / 网页 / desktop app，人不需要再与页面交互。</li>
+          <li>形态：只需要一个语音交互窗口，AI 就自动完成下达的任务。这是值得 look forward 的未来愿景。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">07</span> AI 是现代软件的「编译器」</div>
+        <ul>
+          <li>抽象层级一路上升：0/1 机械码 → 汇编 → 系统级语言（C/C++ 手动管理内存）→ Python（无需手动管理对象创建销毁）→ <b>自然语言 / markdown 直接创造软件</b>。</li>
+          <li>提出概念：<b>AI 现在就是现代软件领域的编译器</b>。编译器把纯文本代码最终转成可运行的 0/1 机械码；以前用 GNU/GCC 等编译 C++，现在 AI 充当了这个角色。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">08</span> Claude 命名美学 vs OpenAI</div>
+        <ul>
+          <li>引出动机：思考未来要做什么时，知识技能并不重要，重要的是「你想做什么样的产品、有什么样的品味」。</li>
+          <li>Anthropic 是一家「非常有品味的公司」：模型名 <b>Haiku、Sonnet、Opus、Missile、Fable</b> 分别对应小诗篇、史诗、宏大之作、神话与传说，演化过程很有诗意、逐层递进。</li>
+          <li>玩味：猜下一个模型会叫 Epic、Saga、Legend 还是 Myth？</li>
+          <li>冷知识：Claude 之名源自<b>信息论之父、图灵奖得主 Claude Shannon（香农）</b>。对比之下 OpenAI 的 GPT-3.5 / 4.5 命名「平淡无奇」。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">09</span> 多模态零代码创作（图 / 语音 / 视频）</div>
+        <ul>
+          <li><b>ComfyUI + Claude</b> 跑了一晚上，生成约 <b>100 张图片</b>；人物用 <b>LoRA 模型</b>保证一致性。</li>
+          <li>ComfyUI 是一个好用的 AI 工作流，能体验图像、语音、音乐、音效、甚至 3D 模型等多模态能力，不止写代码。</li>
+          <li><b>股市摘要视频案例</b>：让 Claude 总结「6 月 4 日美股为何大跌 / 6 月 5 日强劲非农数据压制降息」。</li>
+          <li>制作链路：每日 Claude 定时任务下载报告 → 总结摘要 → 生成字幕轴 → 转 <b>QwenTTS</b> 语音 → 画面做成 PPT 效果 → 合并成完整视频。</li>
+          <li>关键事实：<b>整个视频没写一行代码</b>，纯靠告诉 Claude 做什么、用什么工具，再配合 /Go 等指令直到测试全通过。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">10</span> 对创意、批判与人类价值的反思</div>
+        <ul>
+          <li>毕加索：每个孩子小时候都是艺术家，问题是长大后能否还是。</li>
+          <li>AI 时代最重要的不是知识或技能（AI 都有），而是<b>只有你才能带给世界的东西</b>——domain specific knowledge、独特的特长与品味。</li>
+          <li>保持<b>批判心态</b>：访谈中提到人们越来越少质疑 AI 产出，很多人 100% 相信，甚至不打开代码仓库看一行代码——这很危险。</li>
+          <li>主动塑造未来：不要等待未来到来，也不要陷入「被科技驱动的受害者心态」，要「掌握方向盘，发明我们真正想要的未来」。</li>
+          <li>做产品要回到人：人才是核心，人才会买单，要从 Human Skill 出发。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">11</span> 问答精华</div>
+        <ul>
+          <li><b>信息源</b>：最近看书少；主要靠手机推送 + Twitter / YouTube 上关注的 AI 博主，更新频率「以小时为单位」，一下班他们就在更新，Claude 也是每天更新；一更新就去试新功能。</li>
+          <li><b>那些名言（wording）哪来的</b>：是平时看书/看别人时收集的有趣名言，扔给 AI 让它做成 PPT——大约两轮提示词（第一轮不满意再改一轮）就完成。</li>
+          <li><b>受限地区用 Claude</b>：仅 VPN 不够，封禁是「账号级别」的多重检测（不只看 IP 是否干净，还看通信延迟/链路）；建议自己搭 VPN，或<b>买云服务器、在云服务器上装 Claude 再远程连接使用</b>。</li>
+          <li><b>为何只用 Claude，不用 Codex / Cursor</b>：都用过；个人偏好在终端直接输命令；也听说 Codex 能查出 Claude 写的代码质量问题，<b>多切换不同模型其实有好处</b>，但个人倾向 Claude。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 板块2：核心知识点 -->
+    <section class="section">
+      <div class="section__label">Knowledge</div>
+      <h2 class="section__title">核心知识点速览</h2>
+      <p class="section__intro">把分享中的概念、方法论、工具与具体数字浓缩成可检索的要点。</p>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">A</span> Agent 架构概念</div>
+        <ul>
+          <li><b>Context vs Memory</b>：Context 限于当前 session；Memory 持久化到本地 MEMORY.md，跨会话保留习惯与约束。</li>
+          <li><b>MCP（模型-工具协议）</b>：基于约定 JSON 格式，模型输出 JSON 即可拿到工具返回；适合需要长期连接的重型外部系统。</li>
+          <li><b>Skill = 轻量 MCP</b>：本地 markdown 脚本，progressive disclosure 按需加载，省 input token。</li>
+          <li><b>上下文管理铁律</b>：Context 占满时模型变「不够聪明」；任务完成应清理上下文重启，让模型恢复最佳推理能力。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">B</span> 方法论 & 判断标准</div>
+        <ul>
+          <li><b>子任务并行</b>：planning 阶段拆子任务并分发到多个 Sub-Agent，4 任务从「单 agent 4 小时」压到「4 子 agent 约 1 小时」。</li>
+          <li><b>循环到达标</b>：用 /Go 让 Agent 反复执行直到条件满足（如 Playwright 端到端测试通过）才停。</li>
+          <li><b>人审 + AI 预审</b>：AI 生成代码质量需人 review；Ultra Review 让 AI 先自动 review 一遍，减少人工负担。</li>
+          <li><b>可撤销</b>：输出不达预期用 /Rerun 退回上一个分支/时间节点。</li>
+          <li><b>多模型交叉</b>：换不同模型使用有好处（如 Codex 查 Claude 代码问题）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card__title"><span class="idx">C</span> 具体数字 & 事实</div>
+        <ul>
+          <li>会议时长 <b>1839 秒</b>（约 30 分钟），开始于 16:39。</li>
+          <li>ComfyUI + Claude 一晚生成约 <b>100 张</b>人物图（LoRA 保证一致性）。</li>
+          <li>名言 PPT：约 <b>2 轮</b>提示词完成。</li>
+          <li>软件演进起点：<b>1960 年代</b>手写代码。</li>
+          <li>视频案例日期：6 月 4 日美股大跌、6 月 5 日非农数据。</li>
+          <li>命题数字：改变一个思维方向 ≈ 智商提升 <b>80%</b>。</li>
+        </ul>
+        <div class="tags">
+          <span class="tag">Claude Code</span><span class="tag">MCP</span><span class="tag">Skill</span><span class="tag">ComfyUI</span><span class="tag">LoRA</span><span class="tag">QwenTTS</span><span class="tag">Stable Diffusion</span><span class="tag">Sora</span><span class="tag">Runway</span><span class="tag">Figma</span><span class="tag">Jira</span><span class="tag">Slack</span><span class="tag">Playwright</span><span class="tag">Sub-Agent</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 板块2.5：Claude 指令分级 -->
+    <section class="section">
+      <div class="section__label">Command Tier List</div>
+      <h2 class="section__title">Claude 指令分级（S → D）</h2>
+      <p class="section__intro">Jsen 把日常使用的 Claude 指令按实用价值评级，S 级最推荐。会后承诺发一份完整 cheat sheet PDF（现场可扫码下载）。</p>
+      <div class="grid2">
+        <div class="theme"><h3><span>S-Rank</span> 最推荐</h3><p><b>Status Line</b>：终端实时查看当前有多少 agent running、实时 token 消耗。<br><b>Routine</b>：在当前 session 创建定时任务（如每天 8 点 / 12 点 / 晚 4 点抓市场数据生成 report）。</p></div>
+        <div class="theme"><h3><span>A-Rank</span> 强力</h3><p><b>Go / Loop / Rerun</b>：循环执行到达标、撤销回退。<br><b>Workflow、Deep Research、Work Tree、Ultra Review</b>：AI 先自动 review 减少人工。</p></div>
+        <div class="theme"><h3><span>B/基础</span> 常用</h3><p><b>Voice Model</b>：Claude 内置语音输入（也可用更强的三方 ASR）。<br><b>基础设置</b>：Clear、Web Search、主题等。</p></div>
+        <div class="theme"><h3><span>进阶</span> 提效</h3><p><b>Sub-Agent System</b>、<b>Context</b>（看 token 构成）、<b>Auto Memory</b>、<b>Remote Control</b>、<b>Ultra Plan</b>、<b>Insight</b>（周报）。</p></div>
+      </div>
+    </section>
+
+    <!-- 板块3：PPT 重现 -->
+    <section class="section">
+      <div class="section__label">Slides · 内容重现</div>
+      <h2 class="section__title">PPT 幻灯片重现</h2>
+      <p class="section__intro">以下为根据演讲内容合理重建的「幻灯片级」要点，非原始 PPT 截图，仅供回顾结构与核心论点。</p>
+      <div class="slidegrid">
+        <div class="slide"><div class="slide__num">SLIDE 01</div><div class="slide__title">From Consumption to Creation</div><div class="slide__body">AI 把人类注意力从消费转向创造。未来十年的杠杆：<b>modalities · agentics · skills · compounds</b>。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 02</div><div class="slide__title">软件开发 60 年演进</div><div class="slide__body">手写代码 → ML → Deep Learning → LLM → <b>Agent 系统</b>，自动执行每日任务。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 03</div><div class="slide__title">LLM = 大脑 + 多感官</div><div class="slide__body">文本(NLP)、图像(SD)、语音(TTS/ASR)、视觉/视频，外加 Coding Agent，<b>感知世界</b>。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 04</div><div class="slide__title">Agent 四大支柱</div><div class="slide__body"><b>Context · Memory · MCP · Skill</b>。会话内意图、持久习惯、工具协议、轻量脚本。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 05</div><div class="slide__title">Skill 的三段结构</div><div class="slide__body">name + description + example；<b>渐进式披露</b>按需加载，省 input token，是「轻量 MCP」。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 06</div><div class="slide__title">MCP 连接外部世界</div><div class="slide__body">数据库 · Figma · Slack/Discord/Telegram · <b>Jira</b> · Google Drive，全流程自动化。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 07</div><div class="slide__title">AI 自主运行的未来</div><div class="slide__body">不再有传统 UI，只留<b>语音交互窗口</b>，AI 自主完成任务。五年内能实现吗？</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 08</div><div class="slide__title">AI = 现代软件编译器</div><div class="slide__body">0/1 → 汇编 → C/C++ → Python → <b>自然语言/markdown</b>。AI 取代 GCC 的角色。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 09</div><div class="slide__title">命名的品味</div><div class="slide__body">Haiku/Sonnet/Opus/Missile/Fable 的诗意递进；Claude 源自香农。vs GPT-3.5/4.5。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 10</div><div class="slide__title">Claude 指令 Tier List</div><div class="slide__body">S→D 分级：Status Line、Routine、Go、Sub-Agent、Context、Auto Memory…</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 11</div><div class="slide__title">Routine 一日工作流</div><div class="slide__body">7:00 Daily Digest · 9:30 营销视频 · 13:00 深度测试 · 晚上回邮件 · 凌晨更新记忆。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 12</div><div class="slide__title">多模态零代码创作</div><div class="slide__body">ComfyUI+Claude+LoRA 一晚 100 张图；QwenTTS 配音股市视频，<b>0 行代码</b>。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 13</div><div class="slide__title">创作循环链路</div><div class="slide__body">提示词 → 图片 → 叙事 → 字幕 → 视频 → 整个循环闭环。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 14</div><div class="slide__title">人类价值 & 批判思维</div><div class="slide__body">毕加索 / 图灵奖 / 诺奖名言；质疑 AI 产出，主动「掌握方向盘」发明未来。</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 15</div><div class="slide__title">三大核心问题</div><div class="slide__body">① 你有什么能力 ② 你的品味与价值 ③ 你有勇气把想法落地吗？</div></div>
+        <div class="slide"><div class="slide__num">SLIDE 16</div><div class="slide__title">资源 & 致谢</div><div class="slide__body">左：Claude cheat sheet PDF（扫码下载）；右：个人 LinkedIn。Thanks everyone.</div></div>
+      </div>
+    </section>
+
+    <!-- 板块4：金句 -->
+    <section class="section">
+      <div class="section__label">Quotes</div>
+      <h2 class="section__title">现场金句（逐字引用）</h2>
+      <p class="section__intro">以下为原话直引（原文为繁体/中英混合），并标注时间戳。</p>
+
+      <div class="quote">AI is shifting human attention from consumption to creation. For decades, software optimized to catch your attention. The next decade is about what you make with its modalities, agentics, skills, and compounds.<cite>— Jsen · 00:26–00:51</cite></div>
+
+      <div class="quote">所以說 Skill 從我的感官上來講是一種比較輕量的 MCP。<cite>— Jsen · 00:04:10–00:04:37</cite></div>
+
+      <div class="quote">所以我現在提出一個概念，就是 AI 現在是現代軟件領域的編譯器。<cite>— Jsen · 00:08:56–00:09:19</cite></div>
+
+      <div class="quote">儘量當一個任務完成的時候需要清理上下文，讓它重新開始，這時候模型會擁有最棒的推理能力。<cite>— Jsen · 00:14:51–00:15:06</cite></div>
+
+      <div class="quote">從製作這一個視頻我沒有寫任何一行代碼，純粹是告訴 Claude 我需要讓它做什麼事情。<cite>— Jsen · 00:20:28–00:20:55</cite></div>
+
+      <div class="quote">We do not wait for the future to arrive, nor sink into the victim mindset of driving technology. We take the wheel and invent the future we actually want.<cite>— Jsen 引用图灵奖得主 · 00:21:47–00:22:20</cite></div>
+
+      <div class="quote">The better we get at getting better, the faster we will get. 意思就是說當我們在變好的過程中變得更好時，我們就會更快地變得更好。<cite>— Jsen · 00:22:53–00:23:12</cite></div>
+
+      <div class="quote">在 AI 時代你的優勢不是你的技能，是你的品味，還有你想要給世界帶來什麼，這些東西是只有你能帶來。<cite>— Jsen · 00:27:14–00:27:38</cite></div>
+    </section>
+
+    <!-- 板块5：takeaways -->
+    <section class="section">
+      <div class="section__label">Takeaways</div>
+      <h2 class="section__title">关键 takeaways（可执行）</h2>
+      <div class="takeaways">
+        <div class="takeaway">把 AI 当「现代软件的编译器」：用自然语言/markdown 描述意图，让它编译成可运行结果，而不是只把它当代码补全。</div>
+        <div class="takeaway">理解 Agent 四支柱并分工：Context 管会话意图、Memory 持久化习惯、MCP 接重型外部系统、Skill 做轻量按需脚本以省 token。</div>
+        <div class="takeaway">管好上下文：任务完成就 /clear 清理，避免 Context 占满导致模型变笨；用 /Context 检查 token 构成。</div>
+        <div class="takeaway">用 /Go + 端到端测试（Playwright）让 Agent 循环到达标才停；不达预期用 /Rerun 回退。</div>
+        <div class="takeaway">拆子任务并行：planning 阶段拆分后用 Sub-Agent System，把 4 小时压到约 1 小时。</div>
+        <div class="takeaway">用 Routine 搭建一日自动工作流：晨间摘要、营销视频、深度测试、晚间回邮、凌晨更新记忆。</div>
+        <div class="takeaway">多模态零代码创作可落地：ComfyUI+LoRA 批量出图、QwenTTS 配音 + PPT 画面合成视频，全程不写代码。</div>
+        <div class="takeaway">受限地区用 Claude：买云服务器在其上安装 Claude 再远程连接，比单纯 VPN 更稳（封禁是账号级多重检测）。</div>
+        <div class="takeaway">守住人的护城河：持续质疑 AI 产出、保留批判思维；把精力押在 domain knowledge、品味与「把想法落地的勇气」上。</div>
+      </div>
+    </section>
+
+    <!-- 板块5.5：三大核心问题 -->
+    <section class="section">
+      <div class="section__label">Three Questions</div>
+      <h2 class="section__title">留给每个人的三大问题</h2>
+      <div class="grid2">
+        <div class="theme"><h3><span>Q1</span> 能力</h3><p>你能做什么？你的知识背景是什么？（会写代码、会写书、能加快信息获取——这部分会被拿去与 AI 比较。）</p></div>
+        <div class="theme"><h3><span>Q2</span> 品味与价值</h3><p>什么才是有价值、值得做的事？你想给世界带来什么？你的审美是什么？你认为什么是正确而有价值的？</p></div>
+        <div class="theme"><h3><span>Q3</span> 勇气</h3><p>你愿意把想法变成现实并落地吗？是否有勇气突破所有障碍，把它推向世界？</p></div>
+      </div>
+    </section>
+
+    <!-- 板块6：待办 -->
+    <section class="section">
+      <div class="section__label">Action Items</div>
+      <h2 class="section__title">待办事项</h2>
+      <div class="card">
+        <div class="card__title"><span class="idx">Jsen</span> 嘉宾承诺</div>
+        <div class="todo"><div class="todo__box"></div><div>分享 <b>Claude 指令速查表 PDF（cheat sheet）</b> 给所有与会者（现场可扫码下载，无指定期限）。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>提供 <b>Claude 资源与个人 AI 工作流</b>资料链接（含个人 LinkedIn）。</div></div>
+      </div>
+      <div class="card">
+        <div class="card__title"><span class="idx">全体</span> 与会者</div>
+        <div class="todo"><div class="todo__box"></div><div>会后<b>清理会议场地</b>与剩余餐点（能带走的尽量带走，避免被处理掉）。</div></div>
+        <div class="todo"><div class="todo__box"></div><div>若有意愿，参加会后<b>非正式晚餐聚会</b>（「下班场八卦会」）。</div></div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="footer"><span>2026-06-13 珀斯华人 IT Meetup · Jsen 场</span><span>内容整理自现场转录 · PPT 部分为内容重现</span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026-06-13 珀斯华人 IT Meetup · 总览</title>
+<style>
+:root{
+  --accent:#ff9f1c; --accent-2:#ff6b35;
+  --bg:#0b0e14; --bg-2:#0f131c; --surface:#151a24; --surface-2:#1b212d;
+  --border:#252c3a; --text:#e8ecf3; --muted:#9aa6b8; --faint:#6b7689;
+  --radius:16px;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 760px at 82% -12%, color-mix(in srgb,var(--accent) 14%, transparent), transparent 60%), var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px 120px}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%, transparent);border-bottom:1px solid var(--border)}
+.topbar__inner{max-width:940px;margin:0 auto;padding:13px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.topbar__brand{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--text)}
+.topbar a{color:var(--muted);text-decoration:none;font-size:13.5px;transition:color .15s}
+.topbar a:hover{color:var(--accent)}
+.hero{padding:84px 0 52px;border-bottom:1px solid var(--border)}
+.hero__eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;display:flex;gap:12px;align-items:center}
+.hero__eyebrow::before{content:"";width:30px;height:2px;background:var(--accent)}
+.hero__title{font-size:clamp(34px,6.2vw,62px);line-height:1.06;margin:0 0 20px;font-weight:800;letter-spacing:-.02em}
+.hero__sub{font-size:clamp(16px,2.3vw,21px);color:var(--muted);max-width:700px;margin:0 0 32px}
+.hero__meta{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--border);padding:7px 13px;border-radius:999px}
+.chip b{color:var(--text);font-weight:600}
+.section{padding:58px 0 0}
+.section__label{font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.section__title{font-size:clamp(23px,3.4vw,32px);font-weight:780;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:14px}
+.section__title::before{content:"";width:9px;height:26px;border-radius:3px;background:linear-gradient(var(--accent),var(--accent-2));flex-shrink:0}
+.section__intro{color:var(--muted);margin:0 0 26px;max-width:740px}
+.card{background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:24px 28px;margin-bottom:16px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--accent),transparent)}
+.card__title{font-size:18px;font-weight:720;margin:0 0 14px;display:flex;gap:12px;align-items:baseline;color:#fff}
+.card__title .idx{font-family:var(--mono);font-size:13px;color:var(--accent);flex-shrink:0}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding-left:24px;margin-bottom:11px;color:var(--text)}
+.card li::before{content:"▸";position:absolute;left:2px;color:var(--accent)}
+.card li b{color:#fff;font-weight:650}
+.slidegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:16px}
+.slide{background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:22px;position:relative;min-height:150px;display:flex;flex-direction:column}
+.slide__num{font-family:var(--mono);font-size:11.5px;color:var(--faint);letter-spacing:.1em}
+.slide__title{font-weight:720;font-size:16px;margin:12px 0 9px;color:var(--accent);line-height:1.35}
+.slide__body{font-size:13.5px;color:var(--muted);line-height:1.62}
+.slide__body b{color:var(--text)}
+.quote{border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 8%, var(--surface));border-radius:0 12px 12px 0;padding:20px 24px;margin:16px 0;font-size:17.5px;line-height:1.72;color:#f3f5f9}
+.quote cite{display:block;margin-top:10px;font-size:12.5px;color:var(--muted);font-style:normal;font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tag{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:8px;background:color-mix(in srgb,var(--accent) 13%, transparent);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 32%, transparent)}
+.takeaways{display:grid;gap:12px;counter-reset:t}
+.takeaway{display:flex;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:17px 20px;align-items:flex-start}
+.takeaway::before{counter-increment:t;content:counter(t,decimal-leading-zero);font-family:var(--mono);color:var(--accent);font-size:14px;font-weight:700;flex-shrink:0;padding-top:2px}
+.todo{display:flex;gap:13px;padding:11px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+.todo:last-child{border-bottom:none}
+.todo__box{width:17px;height:17px;border:1.5px solid var(--accent);border-radius:5px;flex-shrink:0;margin-top:5px}
+.deck{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:18px}
+.speaker{display:block;text-decoration:none;color:inherit;background:linear-gradient(180deg,var(--surface),var(--bg-2));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;overflow:hidden}
+.speaker::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--sp,var(--accent)),transparent)}
+.speaker:hover{transform:translateY(-5px);border-color:var(--sp,var(--accent));box-shadow:0 18px 40px -22px var(--sp,var(--accent))}
+.speaker__name{font-size:22px;font-weight:800;margin:6px 0 4px}
+.speaker__role{font-family:var(--mono);font-size:12px;color:var(--sp,var(--accent));margin-bottom:14px}
+.speaker__topic{color:var(--text);font-weight:600;margin-bottom:8px}
+.speaker__desc{color:var(--muted);font-size:14px}
+.speaker__go{margin-top:16px;font-family:var(--mono);font-size:12.5px;color:var(--sp,var(--accent))}
+.theme{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px}
+.theme h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:10px;align-items:center}
+.theme h3 span{font-family:var(--mono);color:var(--accent);font-size:14px}
+.theme p{margin:0;color:var(--muted);font-size:14.5px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.timeline{position:relative;margin-left:8px;padding-left:28px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),transparent)}
+.tl{position:relative;margin-bottom:20px}
+.tl::before{content:"";position:absolute;left:-33px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl__time{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+.tl__title{font-weight:700;margin:3px 0}
+.tl__desc{color:var(--muted);font-size:14px}
+.footer{margin-top:84px;padding-top:26px;border-top:1px solid var(--border);color:var(--faint);font-size:12.5px;font-family:var(--mono);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(max-width:600px){.hero{padding:58px 0 40px}.section{padding:46px 0 0}.card{padding:20px 20px}.wrap{padding:0 18px 90px}}
+
+:root{--accent:#fbbf24;--accent-2:#f97316;}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="topbar__inner">
+  <span class="topbar__brand">2026·06·13 · 珀斯华人 IT Meetup</span>
+  <nav>
+    <a href="#deck">嘉宾</a>
+    &nbsp;·&nbsp;
+    <a href="#themes">主题</a>
+    &nbsp;·&nbsp;
+    <a href="#takeaways">要点</a>
+    &nbsp;·&nbsp;
+    <a href="#agenda">议程</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <!-- ===================== HERO ===================== -->
+  <header class="hero">
+    <div class="hero__eyebrow">Perth · WA · Chinese IT Meetup</div>
+    <h1 class="hero__title">AI 时代：<br>如何求职、如何做产品、如何用好 AI</h1>
+    <p class="hero__sub">
+      四位嘉宾，一条主线——当 AI 把编码能力拉平，真正稀缺的是
+      <b style="color:var(--text)">谁能定义真问题、为产出负责、并有勇气把想法落地</b>。
+      从招聘官视角的求职、自研产品的实战、面试者的博弈，到从消费者到创造者的 AI 工作流，串成一场完整的认知升级。
+    </p>
+    <div class="hero__meta">
+      <span class="chip">📅 <b>2026-06-13</b></span>
+      <span class="chip">📍 <b>珀斯 Perth, WA</b></span>
+      <span class="chip">🎙 主持人 <b>Jimmy</b></span>
+      <span class="chip">🧭 主题 <b>AI 时代的求职 / 产品 / 工具</b></span>
+      <span class="chip" style="color:#ff9f1c">嘉宾 <b style="color:#ff9f1c">Bright</b></span>
+      <span class="chip" style="color:#2dd4bf">嘉宾 <b style="color:#2dd4bf">Grace</b></span>
+      <span class="chip" style="color:#c084fc">嘉宾 <b style="color:#c084fc">Mina</b></span>
+      <span class="chip" style="color:#38bdf8">嘉宾 <b style="color:#38bdf8">Jsen</b></span>
+    </div>
+  </header>
+
+  <!-- ===================== 嘉宾阵容 ===================== -->
+  <section class="section" id="deck">
+    <div class="section__label">Speakers · 嘉宾阵容</div>
+    <h2 class="section__title">四位嘉宾，四个视角</h2>
+    <p class="section__intro">
+      按现场分享顺序排列。招聘官（Bright）→ 产品创造者（Grace）→ 面试者（Mina）→ AI 创作者（Jsen），
+      恰好覆盖了「找到工作 → 做出产品 → 通过面试 → 用 AI 创造」的完整闭环。点击进入每位嘉宾的完整分享。
+    </p>
+    <div class="deck">
+
+      <a class="speaker" href="summary/bright.html" style="--sp:#ff9f1c">
+        <div class="speaker__name">Bright</div>
+        <div class="speaker__role">资深工程师 / 招聘官 · 20 年经验</div>
+        <div class="speaker__topic">我不招 Junior：用「生产级应用」自己造经验</div>
+        <div class="speaker__desc">技术被 AI 拉平，定义你的不是工作经验，而是你做出过什么——拥有一个解决真问题、有真实用户的 production grade 应用。</div>
+        <div class="speaker__go">阅读详情 →</div>
+      </a>
+
+      <a class="speaker" href="summary/grace.html" style="--sp:#2dd4bf">
+        <div class="speaker__name">Grace</div>
+        <div class="speaker__role">建筑师转 AI 产品 / Data Science</div>
+        <div class="speaker__topic">用领域知识喂出一个真实赚钱的 MVP（WooTan）</div>
+        <div class="speaker__desc">五年注册建筑师转码，把行业痛点做成自训练 AI 产品：90+ 用户、收入持续增长。最难的不是 technical，而是「做什么」。</div>
+        <div class="speaker__go">阅读详情 →</div>
+      </a>
+
+      <a class="speaker" href="summary/mina.html" style="--sp:#c084fc">
+        <div class="speaker__name">Mina</div>
+        <div class="speaker__role">产品经理 / 面试达人</div>
+        <div class="speaker__topic">面试是一场说服与博弈</div>
+        <div class="speaker__desc">11 段实习 + 11 个副业，辅导朋友上岸字节/大华/普华永道。把求职从治焦虑、选行业到面试博弈拆成可复制方法论。</div>
+        <div class="speaker__go">阅读详情 →</div>
+      </a>
+
+      <a class="speaker" href="summary/jsen.html" style="--sp:#38bdf8">
+        <div class="speaker__name">Jsen</div>
+        <div class="speaker__role">AI 技术布道者 · Full Stack @ Indigo</div>
+        <div class="speaker__topic">工作与生活中的 AI：从消费者到创造者</div>
+        <div class="speaker__desc">从 LLM 演进、Agent 四支柱到多模态零代码创作——一晚生成 100 张图、零代码做股市视频。AI 把注意力从消费转向创造。</div>
+        <div class="speaker__go">阅读详情 →</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ===================== 贯穿全场的主题 ===================== -->
+  <section class="section" id="themes">
+    <div class="section__label">Threads · 贯穿全场</div>
+    <h2 class="section__title">把四场串成一条主线</h2>
+    <p class="section__intro">
+      四位嘉宾各讲各的，却在反复指向同一组结论。下面是从四场分享中交叉提炼出的共同主线——
+      看似谈求职、产品、工具，本质都在回答同一个问题：<b style="color:var(--text)">AI 时代，人的护城河到底在哪里。</b>
+    </p>
+    <div class="grid2">
+
+      <div class="theme">
+        <h3><span>01</span>技术平权：AI 把编码能力拉平</h3>
+        <p><b style="color:#fff">Bright</b> 说 20 年经验在 AI 加持下也无代码优势；<b style="color:#fff">Grace</b> 说 AI 降低技术门槛，反而让懂业务更值钱；<b style="color:#fff">Jsen</b> 把 AI 称为「现代软件的编译器」。三人共识：写代码不再是壁垒，谁都能产出同等代码。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>02</span>真实问题导向 / 生产级产品</h3>
+        <p>当技术不再稀缺，<b style="color:#fff">真问题</b>成为分水岭。<b style="color:#fff">Bright</b>：离开 localhost、有真实用户才算生产级；<b style="color:#fff">Grace</b>：从 domain 找耗时、重复、可结构化的痛点，「赢在 idea 就赢了一半」。做出过什么，比用了什么技术重要。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>03</span>领域知识 × AI 能力</h3>
+        <p>这是被反复点名的「唯一命题」。<b style="color:#fff">Grace</b> 用建筑师的眼睛喂出 WooTan；<b style="color:#fff">Mina</b> 靠快速学会一个行业横跨 11 段实习；<b style="color:#fff">Jsen</b> 强调优势是你的品味与你想给世界带来什么。AI 越强，懂业务、有判断的人越值钱。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>04</span>拥抱 AI 工具：简历 · 面试 · 开发 · 创作</h3>
+        <p>四场都在「用 AI 做事」。<b style="color:#fff">Bright</b> 用 AI 按 JD 生成简历、做模拟面试；<b style="color:#fff">Mina</b> 用 AI/信息源武装面试；<b style="color:#fff">Grace</b> 用 Claude 三周搭出产品；<b style="color:#fff">Jsen</b> 用 Skill/MCP/ComfyUI 搭一日自动工作流。会用 AI，本身就是新的核心技能。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>05</span>责任感与「为产出负责」</h3>
+        <p><b style="color:#fff">Bright</b> 的核心论点：真正的瓶颈是谁能 take responsibility、把东西落地提高商业价值。<b style="color:#fff">Grace</b> 的 B2B 复盘、<b style="color:#fff">Mina</b> 的「把自己变成那个问题的答案」，本质都是为最终结果负责，而非交付一段代码。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>06</span>勇气：把想法落地、敢做难的事</h3>
+        <p><b style="color:#fff">Jsen</b> 的三大核心问题之一就是「你有勇气把想法落地吗」；<b style="color:#fff">Mina</b> 说「因为难，所以才有价值」；<b style="color:#fff">Grace</b> 第一个产品「能不能赚钱听天由命」也先做了出来；<b style="color:#fff">Bright</b> 让你被拒别过度归因、坚持多投多推。行动力本身就是稀缺品。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>07</span>批判思维 / 主动掌握方向盘</h3>
+        <p><b style="color:#fff">Jsen</b> 警告很多人 100% 相信 AI 产出、不看一行代码很危险，要「take the wheel」；<b style="color:#fff">Bright</b> 的技术面里题目故意埋 bug，看你是全丢给 AI 还是自己思考。用 AI，但不被 AI 替你做判断。</p>
+      </div>
+
+      <div class="theme">
+        <h3><span>08</span>窗口期与网络效应</h3>
+        <p><b style="color:#fff">Grace</b>：趁老板们还不懂 AI 的窗口期动手，用户靠行业人脉口碑扩散；<b style="color:#fff">Mina</b>：内推与信息是职业发展的复利，新关系往往比旧关系牢固。机会有时效，关系是杠杆。</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== 全场精华要点 ===================== -->
+  <section class="section" id="takeaways">
+    <div class="section__label">Key Takeaways · 全场精华</div>
+    <h2 class="section__title">跨四场最值得带走的结论</h2>
+    <p class="section__intro">
+      从四位嘉宾的 takeaways 中提炼、去重、交叉印证后的可执行清单。无论你在找工作、做产品还是想用好 AI，
+      这些是这场 Meetup 最高浓度的部分。
+    </p>
+    <div class="takeaways">
+      <div class="takeaway">别再以「好 Junior」为目标——立刻做一个解决真问题、有真实用户的 production grade 应用，离开 localhost 就算数（Bright × Grace）。</div>
+      <div class="takeaway">先解决「做什么」，再解决「怎么做」：技术有 AI 兜底，最难的是从自己的 domain 定义出真实且重复的痛点，这一步赢了产品就赢了一半。</div>
+      <div class="takeaway">把 domain knowledge × AI skill 当成唯一命题——AI 拉低技术门槛，反而让懂业务、有品味的人更值钱。</div>
+      <div class="takeaway">简历聚焦「我解决了什么问题、怎么拆解」而非罗列技术栈；写成四件套 + 能力关键词 + 量化结果，并按目标行业定制多版、一岗一简历，不要海投。</div>
+      <div class="takeaway">让 commit history 替你说话：持续迭代、别一次性打包上传——面试官真的会逐个点开你的 GitHub 和公司官网。</div>
+      <div class="takeaway">用 AI 武装求职全流程：按 JD 生成简历、让 AI 扮演面试官出题并录下来反复练，把准备本身做成可复用的能力。</div>
+      <div class="takeaway">把面试当说服与博弈：识别一面/二面/三面不同利益点、提供情绪价值；自我介绍只讲一半埋坑，主动带着面试官走。</div>
+      <div class="takeaway">遇到不会的题给分析思路、永远不说「我不会」；遇到高压质疑就重新制定标准推翻对方框架；技术面敢于质疑题目里的 bug。</div>
+      <div class="takeaway">把最后 10 分钟反问用满——聚焦公司痛点，把自己变成那个问题的答案，顺势打消面试官的担忧。</div>
+      <div class="takeaway">MVP 要快：集中三周做出前后端/数据库/模型；本地测发现不了真 bug，launch 后用录屏看用户卡点、无限迭代。先 demo → 试用 → 满意才付费。</div>
+      <div class="takeaway">把 AI 当现代编译器并管好上下文：分工 Context/Memory/MCP/Skill，任务完成就清理上下文避免模型变笨；用 /Go + 端到端测试循环到达标。</div>
+      <div class="takeaway">守住人的护城河：持续质疑 AI 产出、保留批判思维，把精力押在领域知识、品味、以及把想法落地的勇气上；难的事才有价值，趁窗口期动手。</div>
+    </div>
+  </section>
+
+  <!-- ===================== 金句墙 ===================== -->
+  <section class="section" id="quotes">
+    <div class="section__label">Quote Wall · 金句墙</div>
+    <h2 class="section__title">现场最值得记住的原话</h2>
+    <p class="section__intro">每位嘉宾精选 1–2 条，逐字引用，标注来源。</p>
+
+    <div class="quote">
+      真正的瓶颈，在我看来，是谁能承担最终的 responsibility。
+      <cite>— Bright（00:07:04–00:07:26）</cite>
+    </div>
+    <div class="quote">
+      一定要拥有一个生产级别的应用、解决真问题——从那一刻起，你就不再只是个新人。
+      <cite>— Bright（00:23:07–00:23:25）</cite>
+    </div>
+    <div class="quote">
+      大家这个卡点其实根本不是 technical 的问题……最大的问题是他们不知道自己要做什么。有时候你赢在这个 idea 上，这个产品就已经赢了一半了。
+      <cite>— Grace（00:15:42–00:16:16）</cite>
+    </div>
+    <div class="quote">
+      AI 现在把 technology 的 skill 又降低，那你的 domain knowledge 就变得更加重要……你不懂客户的需求在哪里，就很难做出让他满意的产品。
+      <cite>— Grace（00:22:30–00:23:35）</cite>
+    </div>
+    <div class="quote">
+      其实面试就是一场说服与博弈……你需要不断地去告诉面试官，为什么要录取你。
+      <cite>— Mina（00:16:17）</cite>
+    </div>
+    <div class="quote">
+      面试不能是面试官带着你走，你要带着面试官去走。
+      <cite>— Mina（00:32:37）</cite>
+    </div>
+    <div class="quote">
+      AI is shifting human attention from consumption to creation. The next decade is about what you make with its modalities, agentics, skills, and compounds.
+      <cite>— Jsen（00:26–00:51）</cite>
+    </div>
+    <div class="quote">
+      在 AI 时代，你的优势不是你的技能，是你的品味，还有你想要给世界带来什么——这些东西是只有你能带来的。
+      <cite>— Jsen（00:27:14–00:27:38）</cite>
+    </div>
+  </section>
+
+  <!-- ===================== 现场议程 ===================== -->
+  <section class="section" id="agenda">
+    <div class="section__label">Agenda · 现场议程</div>
+    <h2 class="section__title">当天的时间线</h2>
+    <p class="section__intro">主持人 Jimmy 串场，四场分享依次进行，结束后转为非正式晚餐聚会。</p>
+    <div class="timeline">
+
+      <div class="tl">
+        <div class="tl__time">14:08 · Bright</div>
+        <div class="tl__title">我不招 Junior：AI 时代如何用生产级应用自己造经验</div>
+        <div class="tl__desc">招聘官视角的求职与面试——技术平权、面试官在简历里看什么、打破死循环的三步法。<a href="summary/bright.html">详情 →</a></div>
+      </div>
+
+      <div class="tl">
+        <div class="tl__time">15:00 · Grace</div>
+        <div class="tl__title">从建筑师到 AI 产品：用领域知识喂出真实赚钱的 MVP（WooTan）</div>
+        <div class="tl__desc">AI 产品开发与市场策略——选题、MVP、用户采用到 B2B 销售的全套实战方法论。<a href="summary/grace.html">详情 →</a></div>
+      </div>
+
+      <div class="tl">
+        <div class="tl__time">15:38 · Mina</div>
+        <div class="tl__title">面试是一场说服与博弈：从面试者视角拆解产品岗求职</div>
+        <div class="tl__desc">求职心态、择业框架、简历投递、面试博弈与信息收集——面试者视角的完整方法论。<a href="summary/mina.html">详情 →</a></div>
+      </div>
+
+      <div class="tl">
+        <div class="tl__time">16:39 · Jsen</div>
+        <div class="tl__title">工作与生活中的 AI：从消费者到创造者</div>
+        <div class="tl__desc">LLM 演进、Agent 四支柱、Claude 实战指令到多模态零代码创作的全景分享。<a href="summary/jsen.html">详情 →</a></div>
+      </div>
+
+      <div class="tl">
+        <div class="tl__time">17:30+ · After Party</div>
+        <div class="tl__title">非正式晚餐聚会</div>
+        <div class="tl__desc">分享结束后转入晚餐与自由交流，networking 与延伸讨论的好时机。</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <span>2026·06·13 · 珀斯华人 IT Meetup · 主持人 Jimmy</span>
+    <span>AI 时代：求职 · 产品 · 工具 · 四位嘉宾综合总览</span>
+  </footer>
+
+</div>
+</body>
+</html>
